@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -80,9 +81,15 @@ function resolveImageUrl(
   return fallbackUrl;
 }
 
-export default function Navbar() {
-  const [moreOpen, setMoreOpen] =
-    useState(false);
+type NavbarProps = {
+  moreOpen: boolean;
+  openMore: () => void;
+  closeMore: () => void;
+};
+
+export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   const [
     ticketsUrl,
@@ -208,14 +215,9 @@ export default function Navbar() {
       ?.trim()
       .toUpperCase() || "EN";
 
-  function closeMore(): void {
-    setMoreOpen(false);
-  }
-
-  function toggleMore(): void {
-    setMoreOpen(
-      (currentValue) => !currentValue,
-    );
+  function dismissMore() {
+    closeMore();
+    trigger.current?.focus({ preventScroll: true });
   }
 
   useEffect(() => {
@@ -263,26 +265,23 @@ export default function Navbar() {
       return;
     }
 
-    function handleEscape(
-      event: KeyboardEvent,
-    ): void {
+    closeButton.current?.focus({ preventScroll: true });
+    const desktop = window.matchMedia("(min-width: 901px)");
+
+    function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMoreOpen(false);
+        closeMore();
+        trigger.current?.focus({ preventScroll: true });
       }
     }
 
-    window.addEventListener(
-      "keydown",
-      handleEscape,
-    );
-
+    window.addEventListener("keydown", handleEscape);
+    desktop.addEventListener("change", closeMore);
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleEscape,
-      );
+      window.removeEventListener("keydown", handleEscape);
+      desktop.removeEventListener("change", closeMore);
     };
-  }, [moreOpen]);
+  }, [moreOpen, closeMore]);
 
   return (
     <>
@@ -421,7 +420,8 @@ export default function Navbar() {
         <button
           type="button"
           className="mobile-more__backdrop"
-          onClick={closeMore}
+          tabIndex={-1}
+          onClick={dismissMore}
           aria-label="Close more navigation"
         />
       )}
@@ -433,6 +433,8 @@ export default function Navbar() {
             ? "mobile-more--open"
             : ""
         }`}
+        id="mobile-more"
+        inert={!moreOpen}
         aria-hidden={!moreOpen}
       >
         <div className="mobile-more__header">
@@ -449,7 +451,8 @@ export default function Navbar() {
           <button
             type="button"
             className="mobile-more__close"
-            onClick={closeMore}
+            ref={closeButton}
+            onClick={dismissMore}
             aria-label="Close more navigation"
           >
             <X
@@ -591,8 +594,10 @@ export default function Navbar() {
               ? "mobile-bottom-nav__more--active"
               : ""
           }`}
-          onClick={toggleMore}
-          aria-label="Open more pages"
+          ref={trigger}
+          onClick={moreOpen ? dismissMore : openMore}
+          aria-controls="mobile-more"
+          aria-label={moreOpen ? "Close more pages" : "Open more pages"}
           aria-expanded={moreOpen}
         >
           <Menu

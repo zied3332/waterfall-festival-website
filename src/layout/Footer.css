@@ -203,7 +203,14 @@ a.footer__contact-item:hover {
   margin: 0;
 }
 
-.footer li a {
+.footer li button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.footer li :is(a, button) {
   position: relative;
 
   display: inline-flex;
@@ -221,7 +228,7 @@ a.footer__contact-item:hover {
     transform 160ms ease;
 }
 
-.footer li a::before {
+.footer li :is(a, button)::before {
   width: 0;
   height: 1px;
   margin-right: 0;
@@ -235,13 +242,13 @@ a.footer__contact-item:hover {
     margin-right 160ms ease;
 }
 
-.footer li a:hover {
+.footer li :is(a, button):hover {
   color: #ffffff;
 
   transform: translateX(3px);
 }
 
-.footer li a:hover::before {
+.footer li :is(a, button):hover::before {
   width: 12px;
   margin-right: 7px;
 }
@@ -502,7 +509,7 @@ a.footer__contact-item:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .footer a,
-  .footer li a::before,
+  .footer li :is(a, button)::before,
   .footer__socials a {
     transition: none;
   }

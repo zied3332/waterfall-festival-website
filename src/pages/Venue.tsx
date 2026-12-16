@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import {
   Bot,
   MapPin,
@@ -32,16 +33,13 @@ const mapItems = [
   { number: "🅿", name: "Parking Area" },
 ];
 
-function Venue() {
+function Venue({ openChat }: { openChat?: MouseEventHandler<HTMLButtonElement> }) {
   const { settings } =
     useWebsiteSettings();
 
   const festivalName =
     settings?.festivalName?.trim() ||
     "Waterfall Festival";
-
-  const assistantEnabled =
-    settings?.assistantEnabled ?? true;
 
   const assistantName =
     settings?.assistantName?.trim() ||
@@ -149,10 +147,12 @@ function Venue() {
                 WhatsApp
               </a>
 
-              {assistantEnabled && (
+              {openChat && (
                 <button
                   type="button"
                   className="venue-button"
+                  onClick={openChat}
+                  aria-controls="festival-chat"
                   aria-label={`Ask ${assistantName} about the venue`}
                 >
                   <Bot

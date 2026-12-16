@@ -1,5 +1,7 @@
 import {
   type FormEvent,
+  type MouseEventHandler,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -216,9 +218,15 @@ function prepareSources(
     .slice(0, MAX_VISIBLE_SOURCES);
 }
 
-function FloatingChat() {
-  const [open, setOpen] =
-    useState(false);
+type FloatingChatProps = {
+  hidden: boolean;
+  trigger: HTMLButtonElement | null;
+  openChat: MouseEventHandler<HTMLButtonElement>;
+  closePanel: () => void;
+};
+
+function FloatingChat({ hidden, trigger, openChat, closePanel }: FloatingChatProps) {
+  const open = trigger !== null;
 
   const [inputValue, setInputValue] =
     useState("");
@@ -318,20 +326,22 @@ function FloatingChat() {
     };
   }, [open, isSending]);
 
-  if (
-    settings &&
-    !settings.assistantEnabled
-  ) {
-    return null;
-  }
+  const closeChat = useCallback(() => {
+    closePanel();
+    // On short screens the launcher becomes visible again after the render.
+    requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  }, [closePanel, trigger]);
 
-  function toggleChat(): void {
-    setOpen((current) => !current);
-  }
+  useEffect(() => {
+    if (!open) return;
 
-  function closeChat(): void {
-    setOpen(false);
-  }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") closeChat();
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [open, closeChat]);
 
   async function sendMessage(
     rawMessage: string,
@@ -495,7 +505,7 @@ function FloatingChat() {
         key={getSourceKey(source)}
         to={source.url}
         className="assistant-resource"
-        onClick={closeChat}
+        onClick={closePanel}
       >
         {content}
       </Link>
@@ -508,6 +518,8 @@ function FloatingChat() {
         className={`chat-window ${
           open ? "open" : ""
         }`}
+        id="festival-chat"
+        inert={!open}
         role="dialog"
         aria-label={`${assistantName} chat`}
         aria-hidden={!open}
@@ -790,7 +802,9 @@ function FloatingChat() {
       <button
         type="button"
         className="chat-button"
-        onClick={toggleChat}
+        hidden={hidden}
+        aria-controls="festival-chat"
+        onClick={open ? closeChat : openChat}
         aria-label={
           open
             ? `Close ${assistantName}`

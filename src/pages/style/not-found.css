@@ -1,0 +1,33 @@
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 55svh;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.not-found__actions a {
+  padding: 12px 20px;
+  color: #fff;
+  border: 1px solid #8b5cf6;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.not-found__actions a:first-child {
+  background: #6d28d9;
+}
+
+.not-found__actions a:hover {
+  background: #5b21b6;
+}
+
+.not-found__actions a:focus-visible {
+  outline: 3px solid #d8b4fe;
+  outline-offset: 4px;
+}

@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import {
   FaFacebookF,
   FaInstagram,
@@ -20,9 +21,8 @@ import "./Footer.css";
 import fallbackLogo from "./logo2.png";
 type FooterLink = {
   label: string;
-  to: string;
   isVisible: boolean;
-};
+} & ({ to: string } | { action: MouseEventHandler<HTMLButtonElement> });
 
 type SocialLink = {
   label: string;
@@ -56,10 +56,14 @@ function FooterLinkGroup({
 
       <ul>
         {visibleLinks.map((link) => (
-          <li key={link.to}>
-            <Link to={link.to}>
-              {link.label}
-            </Link>
+          <li key={"to" in link ? link.to : "assistant"}>
+            {"to" in link ? (
+              <Link to={link.to}>{link.label}</Link>
+            ) : (
+              <button type="button" onClick={link.action} aria-controls="festival-chat">
+                {link.label}
+              </button>
+            )}
           </li>
         ))}
       </ul>
@@ -67,7 +71,12 @@ function FooterLinkGroup({
   );
 }
 
-function Footer() {
+type FooterProps = {
+  openChat?: MouseEventHandler<HTMLButtonElement>;
+  inert: boolean;
+};
+
+function Footer({ openChat, inert }: FooterProps) {
   const { settings } =
     useWebsiteSettings();
 
@@ -144,15 +153,15 @@ const logoUrl =
       isVisible:
         settings?.faqPageEnabled !== false,
     },
-    {
-      label:
-        settings?.assistantName?.trim() ||
-        "Waterfall Assistant",
-      to: "/chat",
-      isVisible:
-        settings?.assistantEnabled !== false,
-    },
   ];
+
+  if (openChat) {
+    visitorLinks.push({
+      label: settings?.assistantName?.trim() || "Waterfall Assistant",
+      action: openChat,
+      isVisible: true,
+    });
+  }
 
   const socialLinks: SocialLink[] = [
     {
@@ -190,7 +199,7 @@ const logoUrl =
     socialLinks.length > 0;
 
   return (
-    <footer className="footer">
+    <footer className="footer" inert={inert}>
       <div
         className="footer__glow footer__glow--purple"
         aria-hidden="true"

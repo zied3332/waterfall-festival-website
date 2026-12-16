@@ -799,19 +799,10 @@
 
 @media (max-width: 600px) {
   .chat-window {
-    right: 12px;
-    bottom: 88px;
-
     width: calc(100vw - 24px);
     height: min(74vh, 620px);
-    max-height: calc(100vh - 108px);
 
     border-radius: 21px;
-  }
-
-  .chat-button {
-    right: 16px;
-    bottom: 16px;
   }
 
   .chat-header {
@@ -854,19 +845,8 @@
 
 @media (max-width: 400px) {
   .chat-window {
-    right: 8px;
-    bottom: 80px;
-
     width: calc(100vw - 16px);
     height: calc(100vh - 96px);
-  }
-
-  .chat-button {
-    right: 12px;
-    bottom: 12px;
-
-    width: 54px;
-    height: 54px;
   }
 
   .assistant-resource {
@@ -903,5 +883,50 @@
   .chat-typing-dots i {
     animation: none;
     opacity: 0.7;
+  }
+}
+
+.chat-button[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .chat-button {
+    width: var(--chat-size);
+    height: var(--chat-size);
+    bottom: var(--nav-clearance);
+    right: max(16px, env(safe-area-inset-right));
+  }
+
+  .chat-window {
+    --window-offset: calc(var(--nav-clearance) + var(--chat-space));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: var(--window-offset);
+    max-width: calc(100vw - max(12px, env(safe-area-inset-right)) - max(12px, env(safe-area-inset-left)));
+    max-height: calc(100dvh - var(--window-offset) - env(safe-area-inset-top) - 8px);
+  }
+
+  .chat-footer input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 520px) {
+  /* Use the header close control and give the conversation the extra space. */
+  .chat-window {
+    --window-offset: var(--nav-clearance);
+  }
+
+  .chat-window.open + .chat-button {
+    visibility: hidden;
+  }
+
+  .chat-header {
+    min-height: 0;
+    padding: 6px 12px;
+  }
+
+  .chat-footer {
+    padding: 6px 12px;
   }
 }

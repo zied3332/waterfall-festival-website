@@ -1,4 +1,6 @@
 import {
+  type MouseEvent,
+  useCallback,
   useEffect,
   useState,
 } from "react";
@@ -34,6 +36,7 @@ import FloatingChat from "./components/chat/FloatingChat";
 
 import ScrollToTop from "./components/common/ScrollToTop";
 
+import { useWebsiteSettings } from "./context/WebsiteSettingsContext";
 import Footer from "./layout/Footer";
 import Navbar from "./layout/Navbar";
 
@@ -46,6 +49,7 @@ import Experience from "./pages/Experience";
 import Faq from "./pages/Faq";
 import Gallery from "./pages/Gallery";
 import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
 import Tickets from "./pages/Tickets";
 import Venue from "./pages/Venue";
 
@@ -63,6 +67,22 @@ import {
 function AppContent() {
   const location =
     useLocation();
+
+  const { settings } = useWebsiteSettings();
+  const [panel, setPanel] = useState<"more" | HTMLButtonElement | null>(null);
+  const [pageKey, setPageKey] = useState(location.key);
+
+  // Dismiss on history navigation as well as link clicks.
+  if (pageKey !== location.key) {
+    setPageKey(location.key);
+    setPanel(null);
+  }
+
+  const closePanel = useCallback(() => setPanel(null), []);
+  const moreOpen = panel === "more";
+  const openChat = settings?.assistantEnabled
+    ? (event: MouseEvent<HTMLButtonElement>) => setPanel(event.currentTarget)
+    : undefined;
 
   const navigate =
     useNavigate();
@@ -180,10 +200,14 @@ function AppContent() {
   return (
     <>
       {!isAdminPage && (
-        <Navbar />
+        <Navbar
+          moreOpen={moreOpen}
+          openMore={() => setPanel("more")}
+          closeMore={closePanel}
+        />
       )}
 
-      <main>
+      <main inert={moreOpen}>
         <Routes>
           {/* =========================
               Public routes
@@ -248,7 +272,7 @@ function AppContent() {
           <Route
             path="/venue"
             element={
-              <Venue />
+              <Venue openChat={openChat} />
             }
           />
 
@@ -265,6 +289,8 @@ function AppContent() {
               <Contact />
             }
           />
+
+          {!isAdminPage && <Route path="*" element={<NotFound />} />}
 
           {/* =========================
               Admin login
@@ -390,11 +416,16 @@ function AppContent() {
       </main>
 
       {!isAdminPage && (
-        <Footer />
+        <Footer openChat={openChat} inert={moreOpen} />
       )}
 
-      {!isAdminPage && (
-        <FloatingChat />
+      {!isAdminPage && openChat && (
+        <FloatingChat
+          hidden={moreOpen}
+          trigger={panel === "more" ? null : panel}
+          openChat={openChat}
+          closePanel={closePanel}
+        />
       )}
     </>
   );
