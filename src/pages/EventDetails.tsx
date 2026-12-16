@@ -20,6 +20,8 @@ import {
   Users,
 } from "lucide-react";
 
+import EventPoster from "../components/events/EventPoster";
+import { formatEventDate, formatEventTime } from "../components/events/eventDates";
 import { getPublicEventBySlug } from "../services/events.service.ts";
 import type { Event } from "../types/event";
 
@@ -57,22 +59,6 @@ const schedule = [
       "Finish the night with an unforgettable sunrise experience.",
   },
 ];
-
-function formatEventDate(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(date));
-}
-
-function formatEventTime(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(new Date(date));
-}
 
 function EventDetails() {
   const { slug } = useParams<{
@@ -175,14 +161,14 @@ function EventDetails() {
       <section className="event-details-hero">
         <div
           className="event-details-hero__background"
-          style={
-            event.heroImageUrl
-              ? {
-                  backgroundImage: `url("${event.heroImageUrl}")`,
-                }
-              : undefined
-          }
-        />
+        >
+          <EventPoster
+            event={event}
+            className="event-details-hero__art"
+            decorative
+            fallback={null}
+          />
+        </div>
 
         <div className="event-details-hero__overlay" />
 

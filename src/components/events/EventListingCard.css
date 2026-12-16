@@ -1,0 +1,110 @@
+.event-listing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e2e2e8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20, 20, 32, 0.05);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.event-listing__media {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: #11111b;
+  color: #d8b4fe;
+  font-size: 0.9rem;
+}
+
+.event-listing__poster {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.event-listing__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(16px, 2vw, 22px);
+  overflow-wrap: anywhere;
+}
+
+.event-listing time,
+.event-listing p,
+.event-listing button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.event-listing svg {
+  flex-shrink: 0;
+}
+
+.event-listing time {
+  color: #6d28d9;
+  font-weight: 750;
+}
+
+.event-listing h3 {
+  color: #17171f;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.event-listing p {
+  margin-bottom: 10px;
+  color: #595967;
+}
+
+.event-listing button {
+  margin-top: auto;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 11px;
+  background: #15151f;
+  color: white;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+/* Extend the single dialog trigger over the poster and text. */
+.event-listing button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.event-listing:hover,
+.event-listing:focus-within {
+  border-color: #c084fc;
+  box-shadow: 0 8px 24px rgba(85, 35, 140, 0.12);
+}
+
+.event-listing:hover button,
+.event-listing button:focus-visible {
+  background: #6d28d9;
+}
+
+.event-listing button:focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-listing,
+  .event-listing button {
+    transition: none;
+  }
+}

@@ -20,6 +20,8 @@ import {
 
 import type { Event } from "../../types/event";
 
+import EventPoster from "./EventPoster";
+import { formatEventDate, formatEventTime } from "./eventDates";
 import "./EventDetailsModal.css";
 
 type EventDetailsModalProps = {
@@ -27,34 +29,6 @@ type EventDetailsModalProps = {
   isOpen: boolean;
   onClose: () => void;
 };
-
-function formatEventDate(date: string): string {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "Date to be announced";
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(parsedDate);
-}
-
-function formatEventTime(date: string): string {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "Time to be announced";
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(parsedDate);
-}
 
 function getEventBadge(date: string): string {
   const parsedDate = new Date(date);
@@ -84,6 +58,7 @@ function EventDetailsModal({
       return;
     }
 
+    const trigger = document.activeElement;
     const previousBodyOverflow =
       document.body.style.overflow;
 
@@ -96,6 +71,15 @@ function EventDetailsModal({
     function handleKeyDown(
       keyboardEvent: KeyboardEvent,
     ): void {
+      if (keyboardEvent.key === "Tab") {
+        const first = closeButtonRef.current;
+        const links = first?.parentElement?.querySelectorAll<HTMLAnchorElement>("a[href]");
+        const last = links?.[links.length - 1];
+        if (first && last && document.activeElement === (keyboardEvent.shiftKey ? first : last)) {
+          keyboardEvent.preventDefault();
+          (keyboardEvent.shiftKey ? last : first).focus();
+        }
+      }
       if (keyboardEvent.key === "Escape") {
         onClose();
       }
@@ -108,6 +92,7 @@ function EventDetailsModal({
 
     return () => {
       window.clearTimeout(focusTimer);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
 
       document.body.style.overflow =
         previousBodyOverflow;
@@ -175,30 +160,18 @@ function EventDetailsModal({
 
         <div className="event-modal__layout">
           <div className="event-modal__poster-column">
-            <button
-              type="button"
-              className="event-modal__poster-button"
-              aria-label={`View the ${event.title} poster`}
-            >
-              {event.heroImageUrl ? (
-                <img
-                  src={event.heroImageUrl}
-                  alt={`${event.title} event poster`}
-                  className="event-modal__poster"
-                />
-              ) : (
-                <div className="event-modal__poster-placeholder">
-                  <CalendarDays
-                    size={40}
-                    aria-hidden="true"
-                  />
-
-                  <span>
-                    Event poster coming soon
-                  </span>
-                </div>
-              )}
-            </button>
+            <div className="event-modal__poster-frame">
+              <EventPoster
+                event={event}
+                className="event-modal__poster"
+                fallback={
+                  <div className="event-modal__poster-placeholder">
+                    <CalendarDays size={40} aria-hidden="true" />
+                    <span>Event poster coming soon</span>
+                  </div>
+                }
+              />
+            </div>
           </div>
 
           <div className="event-modal__content">

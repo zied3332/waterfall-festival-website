@@ -3,9 +3,8 @@ import {
   MapPin,
 } from "lucide-react";
 
-import {
-  getApiMediaUrl,
-} from "../../services/api.service";
+import EventPoster from "./EventPoster";
+import { formatEventDate } from "./eventDates";
 
 import type {
   Event,
@@ -17,56 +16,6 @@ type EventCardProps = {
   event: Event;
   onOpen?: (event: Event) => void;
 };
-
-const LOCAL_EVENT_POSTERS: Record<
-  string,
-  string
-> = {
-  "waterfall-festival-september-16-2026":
-    "/images/events/waterfall-september-16-2026.png",
-
-  "september-24th-2026-waterfall-festival-2-days-before-full-moon-party":
-    "/images/events/waterfall-september-24-2026.png",
-
-  "september-28th-2026-waterfall-festival-2-days-after-full-moon-party":
-    "/images/events/waterfall-september-28-2026.png",
-};
-
-/**
- * ============================================================
- * DATE
- * ============================================================
- */
-
-function formatEventDate(
-  date: string,
-): string {
-  const parsedDate =
-    new Date(date);
-
-  if (
-    Number.isNaN(
-      parsedDate.getTime(),
-    )
-  ) {
-    return "Date coming soon";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-US",
-    {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    },
-  ).format(parsedDate);
-}
-
-/**
- * ============================================================
- * EVENT BADGE
- * ============================================================
- */
 
 function getEventBadge(
   date: string,
@@ -88,58 +37,6 @@ function getEventBadge(
     : "Past event";
 }
 
-/**
- * ============================================================
- * EVENT POSTER
- * ============================================================
- *
- * Old events may still use frontend-local posters.
- *
- * New event posters are stored by the backend and returned
- * as paths such as:
- *
- * /uploads/events/event-12-xxxxx.jpg
- *
- * getApiMediaUrl() converts those paths into complete
- * backend URLs.
- *
- * Example:
- *
- * /uploads/events/event-12.jpg
- *
- * becomes:
- *
- * https://api.example.com/uploads/events/event-12.jpg
- *
- * Absolute URLs such as old Cloudinary URLs are preserved.
- * ============================================================
- */
-
-function getEventPoster(
-  event: Event,
-): string {
-  const localPoster =
-    LOCAL_EVENT_POSTERS[
-      event.slug
-    ];
-
-  if (localPoster) {
-    return localPoster;
-  }
-
-  return (
-    getApiMediaUrl(
-      event.heroImageUrl,
-    ) ?? ""
-  );
-}
-
-/**
- * ============================================================
- * EVENT CARD
- * ============================================================
- */
-
 function EventCard({
   event,
   onOpen,
@@ -152,26 +49,19 @@ function EventCard({
     event.ticketPurchaseUrl?.trim() ||
     "";
 
-  const posterUrl =
-    getEventPoster(event);
-
   const cardContent = (
     <div className="event-card">
-      <div className="event-card__media">
-        {posterUrl ? (
-          <img
-            src={posterUrl}
-            alt={`${event.title} event poster`}
-            className="event-card__poster"
-            loading="lazy"
-          />
-        ) : (
-          <div className="event-card__poster-placeholder">
-            <span>
-              Event poster coming soon
-            </span>
-          </div>
-        )}
+      <div className="event-card__poster-wrapper">
+        <EventPoster
+          event={event}
+          lazy
+          className="event-card__poster"
+          fallback={
+            <div className="event-card__poster-placeholder">
+              <span>Event poster coming soon</span>
+            </div>
+          }
+        />
 
         <div
           className="event-card__poster-shade"
@@ -210,9 +100,7 @@ function EventCard({
                 aria-hidden="true"
               />
 
-              {formatEventDate(
-                event.date,
-              )}
+              {formatEventDate(event.date, true)}
             </span>
 
             <span>

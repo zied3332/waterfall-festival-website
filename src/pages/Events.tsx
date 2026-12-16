@@ -9,12 +9,13 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-import EventCard from "../components/events/EventCard";
+import EventListingCard from "../components/events/EventListingCard";
 import EventDetailsModal from "../components/events/EventDetailsModal";
 
 import { getPublicEvents } from "../services/events.service";
 import type { Event } from "../types/event";
 
+import "./style/compact-hero.css";
 import "./style/events.css";
 
 const EVENT_SKELETON_COUNT = 3;
@@ -33,23 +34,21 @@ function Events() {
   const [error, setError] =
     useState<string | null>(null);
 
-  const loadEvents = useCallback(async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
+  const loadEvents = useCallback(() => {
+    return getPublicEvents()
+      .then((data) => {
+        const now = Date.now();
+        const upcoming = data
+          .filter(
+            (event) =>
+              event.status === "PUBLISHED" && Date.parse(event.date) >= now,
+          )
+          .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
-      const data = await getPublicEvents();
-
-      setEvents(data);
-    } catch (loadError) {
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : "Could not load events.",
-      );
-    } finally {
-      setIsLoading(false);
-    }
+        setEvents(upcoming);
+      })
+      .catch(() => setError("Could not load events."))
+      .finally(() => setIsLoading(false));
   }, []);
 
   useEffect(() => {
@@ -68,18 +67,18 @@ function Events() {
 
   return (
     <>
-      <main className="events-page">
-        <section className="events-hero">
-          <div className="events-hero-content">
-            <p className="events-label">
+      <div className="events-page">
+        <section className="compact-hero">
+          <div className="compact-hero-content">
+            <p className="compact-hero-label">
               Events
             </p>
 
-            <h1 className="events-title">
+            <h1 className="compact-hero-title">
               Upcoming Events
             </h1>
 
-            <p className="events-description">
+            <p className="compact-hero-description">
               Discover upcoming parties, special
               nights, and Waterfall Festival
               experiences in Koh Phangan.
@@ -89,36 +88,32 @@ function Events() {
 
         <section className="events-content">
           <div className="events-container">
-            {!isLoading &&
-              !error &&
-              events.length > 0 && (
-                <div className="events-section-header">
-                  <div>
-                    <p className="events-section-label">
-                      Festival calendar
-                    </p>
+            {(isLoading || (!error && events.length > 0)) && (
+              <div className="events-section-header">
+                <div>
+                  <p className="events-section-label">
+                    Festival calendar
+                  </p>
 
-                    <h2 className="events-section-title">
-                      Upcoming experiences
-                    </h2>
-                  </div>
-
-                  <div className="events-count">
-                    <CalendarDays
-                      size={18}
-                      aria-hidden="true"
-                    />
-
-                    <span>
-                      {events.length}{" "}
-                      {events.length === 1
-                        ? "event"
-                        : "events"}{" "}
-                      available
-                    </span>
-                  </div>
+                  <h2 className="events-section-title">
+                    Upcoming experiences
+                  </h2>
                 </div>
-              )}
+
+                <div className="events-count">
+                  <CalendarDays
+                    size={18}
+                    aria-hidden="true"
+                  />
+
+                  <span>
+                    {isLoading
+                      ? "Loading events"
+                      : `${events.length} ${events.length === 1 ? "event" : "events"} available`}
+                  </span>
+                </div>
+              </div>
+            )}
 
             {isLoading && (
               <div
@@ -134,6 +129,12 @@ function Events() {
                     aria-hidden="true"
                   >
                     <div className="event-skeleton__image" />
+                    <div className="event-skeleton__content">
+                      <div className="event-skeleton__line event-skeleton__line--small" />
+                      <div className="event-skeleton__line event-skeleton__line--title" />
+                      <div className="event-skeleton__line event-skeleton__line--short" />
+                      <div className="event-skeleton__line event-skeleton__line--action" />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -156,9 +157,11 @@ function Events() {
                 <button
                   className="events-retry-button"
                   type="button"
-                  onClick={() =>
-                    void loadEvents()
-                  }
+                  onClick={() => {
+                    setIsLoading(true);
+                    setError(null);
+                    void loadEvents();
+                  }}
                 >
                   <RotateCcw
                     size={17}
@@ -200,7 +203,7 @@ function Events() {
               events.length > 0 && (
                 <div className="events-grid">
                   {events.map((event) => (
-                    <EventCard
+                    <EventListingCard
                       key={event.id}
                       event={event}
                       onOpen={handleOpenEvent}
@@ -210,7 +213,7 @@ function Events() {
               )}
           </div>
         </section>
-      </main>
+      </div>
 
       <EventDetailsModal
         event={selectedEvent}
