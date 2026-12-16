@@ -20,6 +20,7 @@ import { Link } from "react-router-dom";
 import { faqService } from "../services/faq.service";
 import type { Faq } from "../types/faq";
 
+import "./style/compact-hero.css";
 import "./style/faq.css";
 
 const ALL_CATEGORIES = "All";
@@ -134,17 +135,17 @@ function FAQ() {
 
   return (
     <main className="faq-page">
-      <section className="faq-hero">
-        <div className="faq-hero-content">
-          <p className="faq-label">
+      <section className="compact-hero">
+        <div className="compact-hero-content">
+          <p className="compact-hero-label">
             FAQ
           </p>
 
-          <h1 className="faq-title">
+          <h1 className="compact-hero-title">
             Frequently Asked Questions
           </h1>
 
-          <p className="faq-description">
+          <p className="compact-hero-description">
             Find clear answers about tickets,
             venue access, transport, festival
             rules, and your Waterfall Festival

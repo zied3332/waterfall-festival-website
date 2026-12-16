@@ -22,6 +22,16 @@ import {
   type CreateContactMessageDto,
 } from "../services/contact.service";
 
+import {
+  googleMapsUrl,
+  phoneHref,
+  phoneNumber,
+  venueAddress,
+  venueName,
+  whatsappHref,
+} from "./venueContact";
+
+import "./style/compact-hero.css";
 import "./style/contact.css";
 
 type ContactFormState = {
@@ -39,24 +49,6 @@ const initialFormState: ContactFormState = {
   subject: "",
   message: "",
 };
-
-function createPhoneHref(
-  phoneNumber: string,
-): string {
-  return `tel:${phoneNumber.replace(
-    /[^\d+]/g,
-    "",
-  )}`;
-}
-
-function createWhatsAppHref(
-  phoneNumber: string,
-): string {
-  const normalizedNumber =
-    phoneNumber.replace(/\D/g, "");
-
-  return `https://wa.me/${normalizedNumber}`;
-}
 
 function Contact() {
   const { settings } =
@@ -91,44 +83,8 @@ function Contact() {
     publicEmail ||
     "waterfallpartyphangan@gmail.com";
 
-  const phoneNumber =
-    settings?.phoneNumber?.trim() || "";
-
-  const whatsappNumber =
-    settings?.whatsappNumber?.trim() || "";
-
-  const location =
-    settings?.location?.trim() ||
-    "Koh Phangan, Thailand";
-
-  const address =
-    settings?.address?.trim() || "";
-
-  const displayedLocation =
-    address || location;
-
-  const googleMapsUrl =
-    settings?.googleMapsUrl?.trim() || "";
-
   const contactFormEnabled =
     settings?.contactFormEnabled ?? true;
-
-  const phoneHref = phoneNumber
-    ? createPhoneHref(phoneNumber)
-    : whatsappNumber
-      ? createWhatsAppHref(
-          whatsappNumber,
-        )
-      : "";
-
-  const displayedPhone =
-    phoneNumber ||
-    whatsappNumber ||
-    "Contact information coming soon";
-
-  const phoneLinkLabel = phoneNumber
-    ? "Call us"
-    : "Contact us on WhatsApp";
 
   function handleInputChange(
     event: ChangeEvent<
@@ -246,24 +202,17 @@ function Contact() {
 
   return (
     <main className="contact-page">
-      <section className="contact-hero">
-        <div className="contact-hero-overlay" />
-
-        <div className="contact-hero-content">
-          <p className="contact-label">
+      <section className="compact-hero">
+        <div className="compact-hero-content">
+          <p className="compact-hero-label">
             Contact
           </p>
 
-          <h1 className="contact-title">
+          <h1 className="compact-hero-title">
             Get in Touch
           </h1>
 
-          <div
-            className="contact-title-line"
-            aria-hidden="true"
-          />
-
-          <p className="contact-description">
+          <p className="compact-hero-description">
             Questions about tickets, events,
             partnerships, or the venue? Send us
             a message and our team will help you.
@@ -523,117 +472,47 @@ function Contact() {
                   </span>
                 </a>
 
-                {phoneHref ? (
-                  <a
-                    className="contact-detail-item"
-                    href={phoneHref}
-                    target={
-                      phoneNumber
-                        ? undefined
-                        : "_blank"
-                    }
-                    rel={
-                      phoneNumber
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    aria-label={phoneLinkLabel}
-                  >
-                    <span
-                      className="contact-detail-icon"
-                      aria-hidden="true"
-                    >
-                      <Phone size={21} />
+                <div className="contact-detail-item">
+                  <span className="contact-detail-icon" aria-hidden="true">
+                    <Phone size={21} />
+                  </span>
+
+                  <span className="contact-detail-content">
+                    <strong>Phone</strong>
+                    <a className="contact-detail-value" href={phoneHref}>
+                      {phoneNumber}
+                    </a>
+                    <small>
+                      Call or contact us through{" "}
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        WhatsApp
+                      </a>.
+                    </small>
+                  </span>
+                </div>
+
+                <a
+                  className="contact-detail-item"
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="contact-detail-icon" aria-hidden="true">
+                    <MapPin size={21} />
+                  </span>
+
+                  <span className="contact-detail-content">
+                    <strong>{venueName}</strong>
+                    <span className="contact-detail-value">
+                      {venueAddress}
                     </span>
-
-                    <span className="contact-detail-content">
-                      <strong>Phone</strong>
-
-                      <span className="contact-detail-value">
-                        {displayedPhone}
-                      </span>
-
-                      <small>
-                        {whatsappNumber
-                          ? "Call or contact us through WhatsApp."
-                          : "Call us for urgent questions."}
-                      </small>
-                    </span>
-                  </a>
-                ) : (
-                  <div className="contact-detail-item">
-                    <span
-                      className="contact-detail-icon"
-                      aria-hidden="true"
-                    >
-                      <Phone size={21} />
-                    </span>
-
-                    <span className="contact-detail-content">
-                      <strong>Phone</strong>
-
-                      <span className="contact-detail-value">
-                        {displayedPhone}
-                      </span>
-
-                      <small>
-                        Please contact us by
-                        email.
-                      </small>
-                    </span>
-                  </div>
-                )}
-
-                {googleMapsUrl ? (
-                  <a
-                    className="contact-detail-item"
-                    href={googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span
-                      className="contact-detail-icon"
-                      aria-hidden="true"
-                    >
-                      <MapPin size={21} />
-                    </span>
-
-                    <span className="contact-detail-content">
-                      <strong>Location</strong>
-
-                      <span className="contact-detail-value">
-                        {displayedLocation}
-                      </span>
-
-                      <small>
-                        Open our location in
-                        Google Maps.
-                      </small>
-                    </span>
-                  </a>
-                ) : (
-                  <div className="contact-detail-item">
-                    <span
-                      className="contact-detail-icon"
-                      aria-hidden="true"
-                    >
-                      <MapPin size={21} />
-                    </span>
-
-                    <span className="contact-detail-content">
-                      <strong>Location</strong>
-
-                      <span className="contact-detail-value">
-                        {displayedLocation}
-                      </span>
-
-                      <small>
-                        Home of the{" "}
-                        {festivalName}.
-                      </small>
-                    </span>
-                  </div>
-                )}
+                    <small>Open our location in Google Maps.</small>
+                  </span>
+                </a>
 
                 <div className="contact-detail-item">
                   <span

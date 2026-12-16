@@ -9,6 +9,14 @@ import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
 
 import festivalMap from "./style/festival-map.png";
 
+import {
+  googleMapsUrl,
+  phoneHref,
+  venueAddress,
+  venueName,
+  whatsappHref,
+} from "./venueContact";
+
 import "./style/venue.css";
 
 const mapItems = [
@@ -24,24 +32,6 @@ const mapItems = [
   { number: "🅿", name: "Parking Area" },
 ];
 
-function normalizePhoneHref(
-  phoneNumber: string,
-): string {
-  return `tel:${phoneNumber.replace(
-    /[^\d+]/g,
-    "",
-  )}`;
-}
-
-function normalizeWhatsAppHref(
-  whatsappNumber: string,
-): string {
-  const normalizedNumber =
-    whatsappNumber.replace(/\D/g, "");
-
-  return `https://wa.me/${normalizedNumber}`;
-}
-
 function Venue() {
   const { settings } =
     useWebsiteSettings();
@@ -50,38 +40,12 @@ function Venue() {
     settings?.festivalName?.trim() ||
     "Waterfall Festival";
 
-  const location =
-    settings?.location?.trim() ||
-    "Koh Phangan, Thailand";
-
-  const venue =
-    settings?.venue?.trim() || "";
-
-  const address =
-    settings?.address?.trim() || "";
-
-  const googleMapsUrl =
-    settings?.googleMapsUrl?.trim() || "";
-
-  const phoneNumber =
-    settings?.phoneNumber?.trim() || "";
-
-  const whatsappNumber =
-    settings?.whatsappNumber?.trim() ||
-    "";
-
   const assistantEnabled =
     settings?.assistantEnabled ?? true;
 
   const assistantName =
     settings?.assistantName?.trim() ||
     "AI Assistant";
-
-  const displayedVenue =
-    venue || festivalName;
-
-  const displayedAddress =
-    address || location;
 
   return (
     <section className="venue-page">
@@ -99,7 +63,7 @@ function Venue() {
           arrive. Find every stage, food
           court, VIP area, parking zone, and
           important facility at{" "}
-          {displayedVenue}.
+          {venueName}.
         </p>
 
         <div className="venue-grid">
@@ -142,58 +106,48 @@ function Venue() {
                 <div>
                   <span>Venue</span>
                   <strong>
-                    {displayedVenue}
+                    {venueName}
                   </strong>
-                  <p>{displayedAddress}</p>
+                  <p>{venueAddress}</p>
                 </div>
               </div>
 
-              {googleMapsUrl && (
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="venue-button"
-                >
-                  <MapPin
-                    size={17}
-                    aria-hidden="true"
-                  />
-                  Open in Google Maps
-                </a>
-              )}
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="venue-button"
+              >
+                <MapPin
+                  size={17}
+                  aria-hidden="true"
+                />
+                Open in Google Maps
+              </a>
 
-              {phoneNumber && (
-                <a
-                  href={normalizePhoneHref(
-                    phoneNumber,
-                  )}
-                  className="venue-button"
-                >
-                  <Phone
-                    size={17}
-                    aria-hidden="true"
-                  />
-                  Call Venue
-                </a>
-              )}
+              <a
+                href={phoneHref}
+                className="venue-button"
+              >
+                <Phone
+                  size={17}
+                  aria-hidden="true"
+                />
+                Call Venue
+              </a>
 
-              {whatsappNumber && (
-                <a
-                  href={normalizeWhatsAppHref(
-                    whatsappNumber,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="venue-button"
-                >
-                  <MessageCircle
-                    size={17}
-                    aria-hidden="true"
-                  />
-                  WhatsApp
-                </a>
-              )}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="venue-button"
+              >
+                <MessageCircle
+                  size={17}
+                  aria-hidden="true"
+                />
+                WhatsApp
+              </a>
 
               {assistantEnabled && (
                 <button

@@ -5,88 +5,6 @@
 }
 
 /* =========================
-   Hero
-========================= */
-
-.contact-hero {
-  position: relative;
-  min-height: 230px;
-  overflow: hidden;
-
-
-}
-
-.contact-hero-overlay {
-  position: absolute;
-  inset: 0;
-
-  background:
-    radial-gradient(
-      circle at 72% 60%,
-      rgba(124, 58, 237, 0.18),
-      transparent 38%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 65%,
-      rgba(5, 5, 13, 0.45) 100%
-    );
-
-  pointer-events: none;
-}
-
-.contact-hero-content {
-  position: relative;
-  z-index: 1;
-
-  width: min(100%, 1152px);
-  margin: 0 auto;
-  padding: 52px 20px 64px;
-}
-
-.contact-label {
-  margin: 0;
-
-  color: #c084fc;
-
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-.contact-title {
-  max-width: 600px;
-  margin: 10px 0 0;
-
-  color: #ffffff;
-
-  font-size: clamp(2.25rem, 9vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-}
-
-.contact-title-line {
-  width: 48px;
-  height: 3px;
-  margin-top: 18px;
-
-  border-radius: 999px;
-  background: #a855f7;
-}
-
-.contact-description {
-  max-width: 480px;
-  margin: 18px 0 0;
-
-  color: rgba(255, 255, 255, 0.74);
-
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-/* =========================
    Main content
 ========================= */
 
@@ -453,10 +371,16 @@ a.contact-detail-item:hover {
 }
 
 .contact-detail-content small {
-  color: #81818c;
+  color: #666673;
 
   font-size: 0.76rem;
   line-height: 1.55;
+}
+
+.contact-detail-content a {
+  color: #6d28d9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .contact-socials {
@@ -545,28 +469,12 @@ a.contact-detail-item:hover {
 ========================= */
 
 @media (min-width: 700px) {
-  .contact-hero {
-    min-height: 280px;
-  }
-
-  .contact-hero-content {
-    padding: 68px 32px 80px;
-  }
-
-  .contact-title {
-    font-size: 3.35rem;
-  }
-
-  .contact-description {
-    font-size: 1rem;
-  }
-
   .contact-content {
     padding-inline: 28px;
   }
 
   .contact-grid {
-    margin-top: -38px;
+    margin-top: -27px;
   }
 
   .contact-form-card,
@@ -588,16 +496,6 @@ a.contact-detail-item:hover {
 ========================= */
 
 @media (min-width: 960px) {
-  .contact-hero {
-    min-height: 320px;
-
-    background-position: center 58%;
-  }
-
-  .contact-hero-content {
-    padding-top: 78px;
-  }
-
   .contact-grid {
     grid-template-columns:
       minmax(0, 1.65fr)
@@ -606,7 +504,7 @@ a.contact-detail-item:hover {
     align-items: start;
     gap: 24px;
 
-    margin-top: -44px;
+    margin-top: -27px;
   }
 
   .contact-details-card {
@@ -620,10 +518,6 @@ a.contact-detail-item:hover {
 ========================= */
 
 @media (max-width: 380px) {
-  .contact-hero-content {
-    padding-inline: 16px;
-  }
-
   .contact-content {
     padding-inline: 12px;
   }
