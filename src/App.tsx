@@ -1,5 +1,7 @@
 import {
   type MouseEvent,
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useState,
@@ -13,24 +15,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-import AdminLayout from "./admin/AdminLayout";
-
 import ProtectedRoute from "./admin/components/ProtectedRoute";
-
-import AdminCalendar from "./admin/pages/AdminCalendar";
-import AdminEventCreate from "./admin/pages/AdminEventCreate";
-import AdminEventEdit from "./admin/pages/AdminEventEdit";
-import AdminEvents from "./admin/pages/AdminEvents";
-import AdminExperience from "./admin/pages/AdminExperience";
-import AdminFAQ from "./admin/pages/AdminFAQ";
-import AdminGallery from "./admin/pages/AdminGallery";
-import AdminLogin from "./admin/pages/AdminLogin";
-import AdminMainEvent from "./admin/pages/AdminMainEvent";
-import AdminMessages from "./admin/pages/AdminMessages";
-import AdminSettings from "./admin/pages/AdminSettings";
-import AdminStorage from "./admin/pages/AdminStorage";
-import AdminTickets from "./admin/pages/AdminTickets";
-import Dashboard from "./admin/pages/Dashboard";
 
 import FloatingChat from "./components/chat/FloatingChat";
 
@@ -40,18 +25,7 @@ import { useWebsiteSettings } from "./context/WebsiteSettingsContext";
 import Footer from "./layout/Footer";
 import Navbar from "./layout/Navbar";
 
-import BirthdayFreeEntry from "./pages/BirthdayFreeEntry";
-import Calendar from "./pages/Calendar";
-import Contact from "./pages/Contact";
-import EventDetails from "./pages/EventDetails";
-import Events from "./pages/Events";
-import Experience from "./pages/Experience";
-import Faq from "./pages/Faq";
-import Gallery from "./pages/Gallery";
-import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import Tickets from "./pages/Tickets";
-import Venue from "./pages/Venue";
 
 import {
   clearAuthSession,
@@ -59,6 +33,35 @@ import {
   getCurrentUser,
   saveAuthenticatedUser,
 } from "./services/auth.service";
+
+import RouteBoundary from "./components/common/RouteBoundary";
+
+const AdminLayout = lazy(() => import("./admin/AdminLayout"));
+const AdminCalendar = lazy(() => import("./admin/pages/AdminCalendar"));
+const AdminEventCreate = lazy(() => import("./admin/pages/AdminEventCreate"));
+const AdminEventEdit = lazy(() => import("./admin/pages/AdminEventEdit"));
+const AdminEvents = lazy(() => import("./admin/pages/AdminEvents"));
+const AdminExperience = lazy(() => import("./admin/pages/AdminExperience"));
+const AdminFAQ = lazy(() => import("./admin/pages/AdminFAQ"));
+const AdminGallery = lazy(() => import("./admin/pages/AdminGallery"));
+const AdminLogin = lazy(() => import("./admin/pages/AdminLogin"));
+const AdminMainEvent = lazy(() => import("./admin/pages/AdminMainEvent"));
+const AdminMessages = lazy(() => import("./admin/pages/AdminMessages"));
+const AdminSettings = lazy(() => import("./admin/pages/AdminSettings"));
+const AdminStorage = lazy(() => import("./admin/pages/AdminStorage"));
+const AdminTickets = lazy(() => import("./admin/pages/AdminTickets"));
+const Dashboard = lazy(() => import("./admin/pages/Dashboard"));
+const BirthdayFreeEntry = lazy(() => import("./pages/BirthdayFreeEntry"));
+const Calendar = lazy(() => import("./pages/Calendar"));
+const Contact = lazy(() => import("./pages/Contact"));
+const EventDetails = lazy(() => import("./pages/EventDetails"));
+const Events = lazy(() => import("./pages/Events"));
+const Experience = lazy(() => import("./pages/Experience"));
+const Faq = lazy(() => import("./pages/Faq"));
+const Home = lazy(() => import("./pages/Home"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Tickets = lazy(() => import("./pages/Tickets"));
+const Venue = lazy(() => import("./pages/Venue"));
 
 /* =========================================================
    APP CONTENT
@@ -208,7 +211,9 @@ function AppContent() {
       )}
 
       <main inert={moreOpen}>
-        <Routes>
+        <RouteBoundary key={isAdminPage ? "admin" : location.pathname}>
+          <Suspense fallback={<div className="route-status" role="status">Loading page...</div>}>
+            <Routes>
           {/* =========================
               Public routes
           ========================= */}
@@ -412,7 +417,9 @@ function AppContent() {
               }
             />
           </Route>
-        </Routes>
+            </Routes>
+          </Suspense>
+        </RouteBoundary>
       </main>
 
       {!isAdminPage && (

@@ -16,12 +16,13 @@ import {
 
 import {
   getHomepageVideos,
-} from "../../services/gallery.service";
+} from "../../services/public.service";
 
 import type {
   GalleryImage,
 } from "../../types/gallery";
 
+import { useReelPlayback } from "./useReelPlayback";
 import FestivalReelCard from "./FestivalReelCard";
 
 import "./festival-reels.css";
@@ -40,6 +41,8 @@ export default function FestivalReelsSection() {
     useRef<HTMLDivElement | null>(
       null,
     );
+
+  useReelPlayback(scrollContainerRef, videos);
 
   /*
    * =========================================================
@@ -145,8 +148,8 @@ export default function FestivalReelsSection() {
           ? cardWidth + gap
           : -(cardWidth + gap),
 
-      behavior:
-        "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant" : "smooth",
     });
   }
 

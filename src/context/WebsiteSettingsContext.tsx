@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { getPublicSettings } from "../services/settings.service";
+import { getPublicSettings } from "../services/public.service";
 
 import type { PublicWebsiteSettings } from "../types/settings";
 

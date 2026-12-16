@@ -37,82 +37,6 @@
 
 
 /* ============================================================
-   HEADER
-   Kept for compatibility, but FestivalReelsSection no longer
-   renders the old large heading.
-   ============================================================ */
-
-.festival-reels__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-
-  gap: 28px;
-
-  margin-bottom: 20px;
-}
-
-.festival-reels__heading {
-  max-width: 620px;
-}
-
-.festival-reels__eyebrow {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 8px;
-
-  margin-bottom: 10px;
-
-  color: #c084fc;
-
-  font-size: 0.7rem;
-  font-weight: 850;
-
-  letter-spacing: 0.14em;
-
-  text-transform: uppercase;
-}
-
-.festival-reels__eyebrow svg {
-  color: #22d3ee;
-}
-
-.festival-reels__header h2 {
-  margin: 0;
-
-  color: #ffffff;
-
-  font-size: clamp(
-    2rem,
-    4vw,
-    3.5rem
-  );
-
-  font-weight: 950;
-
-  line-height: 0.96;
-
-  letter-spacing: -0.045em;
-
-  text-transform: uppercase;
-}
-
-.festival-reels__header p {
-  max-width: 540px;
-
-  margin: 14px 0 0;
-
-  color:
-    rgba(255, 255, 255, 0.62);
-
-  font-size: 0.92rem;
-
-  line-height: 1.6;
-}
-
-
-/* ============================================================
    CONTROLS
    ============================================================ */
 
@@ -257,8 +181,7 @@
   object-fit: cover;
 
   cursor: pointer;
-
-  background: #02030a;
+  background: radial-gradient(circle at 50% 35%, #351660, #060710 75%);
 }
 
 
@@ -730,31 +653,6 @@
     width: 100%;
   }
 
-  .festival-reels__header {
-    align-items: flex-start;
-
-    padding:
-      0
-      18px;
-
-    margin-bottom: 14px;
-  }
-
-  .festival-reels__header h2 {
-    font-size:
-      clamp(
-        1.85rem,
-        9vw,
-        2.8rem
-      );
-  }
-
-  .festival-reels__header p {
-    max-width: 350px;
-
-    font-size: 0.78rem;
-  }
-
   .festival-reels__controls {
     display: none;
   }
@@ -871,12 +769,6 @@
       15px;
   }
 
-  .festival-reels__header {
-    padding:
-      0
-      15px;
-  }
-
   .festival-reels__footer {
     padding:
       0
@@ -884,6 +776,7 @@
   }
 
   .festival-reels__loading {
+    grid-template-columns: repeat(2, min(82vw, 315px));
     padding:
       0
       15px;
@@ -932,4 +825,29 @@
   .festival-reels__footer a {
     transition: none;
   }
+}
+
+/* Keep the opening stable when the feed is empty or unavailable. */
+.festival-reels__loading {
+  padding-bottom: 52px;
+}
+
+.festival-reels__empty {
+  min-height: min(59vw, 760px);
+  background: linear-gradient(#06071088, #060710cc),
+    url("../../../assets/gallery-1-720.webp") center / cover;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .festival-reels__empty { min-height: min(88vw, 700px); }
+}
+
+@media (max-width: 640px) {
+  .festival-reels__loading { padding-bottom: 36px; }
+  .festival-reels__empty { min-height: calc(min(139vw, 587px) + 36px); }
+}
+
+@media (max-width: 390px) {
+  .festival-reels__empty { min-height: calc(min(146vw, 560px) + 36px); }
 }

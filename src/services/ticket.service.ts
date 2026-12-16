@@ -141,58 +141,7 @@ export type CreateTicketPreviewDto = {
   benefits?: CreateTicketBenefitDto[];
 };
 
-function buildTicketQueryString(
-  params: TicketQueryParams,
-): string {
-  const searchParams = new URLSearchParams();
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (
-      value !== undefined &&
-      value !== null &&
-      value !== ""
-    ) {
-      searchParams.set(key, String(value));
-    }
-  });
-
-  return searchParams.toString();
-}
-
-/*
-|--------------------------------------------------------------------------
-| Public
-|--------------------------------------------------------------------------
-*/
-
-export function getTickets(
-  params: TicketQueryParams = {},
-) {
-  const queryString = buildTicketQueryString(params);
-
-  const url = queryString
-    ? `/tickets?${queryString}`
-    : "/tickets";
-
-  return api.get<TicketListResponse>(url);
-}
-
-export function getPublicTickets(
-  params: PublicTicketQueryParams = {},
-) {
-  return getTickets({
-    status: "AVAILABLE",
-    page: 1,
-    limit: 100,
-    sortBy: "sortOrder",
-    sortDirection: "asc",
-    ...params,
-  });
-}
-
-export function getTicketById(id: number) {
-  return api.get<TicketPreview>(`/tickets/${id}`);
-}
+export { getPublicTickets, getTickets, getTicketById } from "./public.service";
 
 /*
 |--------------------------------------------------------------------------

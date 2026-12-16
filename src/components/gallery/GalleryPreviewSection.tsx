@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, X } from "lucide-react";
-import { getGallery } from "../../services/gallery.service";
+import { getGallery } from "../../services/public.service";
 import type { GalleryImage } from "../../types/gallery";
 import { useGalleryViewer } from "../../hooks/useGalleryViewer";
 import { useGalleryFavorites } from "../../hooks/useGalleryFavorites";

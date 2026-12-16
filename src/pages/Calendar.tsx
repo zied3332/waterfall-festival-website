@@ -24,12 +24,13 @@ import {
 
 import {
   getPublicEvents,
-} from "../services/events.service";
+} from "../services/public.service";
 
 import type {
   Event,
 } from "../types/event";
 
+import EventPoster from "../components/events/EventPoster";
 import "./style/calendar.css";
 
 type CalendarDay = {
@@ -273,22 +274,16 @@ function AdminCalendarEventImage({
 }: {
   event: Event;
 }) {
-  if (!event.heroImageUrl) {
-    return (
-      <div
-        className="public-calendar__event-image-placeholder"
-        aria-hidden="true"
-      >
-        <Sparkles size={22} />
-      </div>
-    );
-  }
-
   return (
-    <img
+    <EventPoster
+      event={event}
+      decorative
       className="public-calendar__event-image"
-      src={event.heroImageUrl}
-      alt=""
+      fallback={
+        <div className="public-calendar__event-image-placeholder" aria-hidden="true">
+          <Sparkles size={22} />
+        </div>
+      }
     />
   );
 }
@@ -571,6 +566,12 @@ function Calendar() {
             </p>
           </div>
 
+          {isLoading && (
+            <div className="public-calendar__next-event" aria-hidden="true">
+              <span className="public-calendar__next-event-label">Next event</span>
+              <div className="public-calendar__event-image-placeholder" />
+            </div>
+          )}
           {nextEvent && (
             <button
               type="button"
@@ -741,24 +742,26 @@ function Calendar() {
           )}
 
           {isLoading ? (
-            <div
-              className="public-calendar__loading"
-              role="status"
-            >
-              <LoaderCircle
-                className="public-calendar__spinner"
-                size={30}
-                aria-hidden="true"
-              />
-
-              <strong>
-                Loading festival events
-              </strong>
-
-              <p>
-                We are preparing the latest event
-                schedule.
-              </p>
+            <div className="public-calendar__layout" role="status">
+              <div className="public-calendar__calendar-card" aria-hidden="true">
+                <div className="public-calendar__mobile-month-heading">
+                  {formatMonthYear(currentMonth)}
+                </div>
+                <div className="public-calendar__weekdays">
+                  {WEEKDAYS.map((day) => <div key={day}>{day.charAt(0)}</div>)}
+                </div>
+                <div className="public-calendar__grid">
+                  {calendarDays.map((day) => (
+                    <div key={day.key} className="public-calendar__day">
+                      <span className="public-calendar__day-number">{day.dayNumber}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="public-calendar__loading">
+                <LoaderCircle className="public-calendar__spinner" size={30} aria-hidden="true" />
+                <strong>Loading festival events</strong>
+              </div>
             </div>
           ) : (
             <div className="public-calendar__layout">
@@ -1129,22 +1132,16 @@ function Calendar() {
             aria-labelledby="public-calendar-event-title"
           >
             <div className="public-calendar__modal-image-wrapper">
-              {selectedEvent.heroImageUrl ? (
-                <img
-                  src={
-                    selectedEvent.heroImageUrl
-                  }
-                  alt=""
-                  className="public-calendar__modal-image"
-                />
-              ) : (
-                <div className="public-calendar__modal-image-placeholder">
-                  <Sparkles
-                    size={44}
-                    aria-hidden="true"
-                  />
-                </div>
-              )}
+              <EventPoster
+                event={selectedEvent}
+                decorative
+                className="public-calendar__modal-image"
+                fallback={
+                  <div className="public-calendar__modal-image-placeholder">
+                    <Sparkles size={44} aria-hidden="true" />
+                  </div>
+                }
+              />
 
               <button
                 type="button"

@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -26,18 +25,10 @@ type FestivalReelCardProps = {
 export default function FestivalReelCard({
   video,
 }: FestivalReelCardProps) {
-  const cardRef =
-    useRef<HTMLElement | null>(
-      null,
-    );
-
   const videoRef =
     useRef<HTMLVideoElement | null>(
       null,
     );
-
-  const isVisibleRef =
-    useRef(false);
 
   const [hasVideoError, setHasVideoError] =
     useState(false);
@@ -72,121 +63,6 @@ export default function FestivalReelCard({
     getApiMediaUrl(
       video.thumbnailUrl,
     );
-
-  /*
-   * =========================================================
-   * AUTO PLAY / PAUSE
-   * =========================================================
-   */
-
-  useEffect(() => {
-    const cardElement =
-      cardRef.current;
-
-    const currentVideoElement =
-      videoRef.current;
-
-    if (
-      !cardElement ||
-      !currentVideoElement ||
-      !videoUrl ||
-      hasVideoError
-    ) {
-      return;
-    }
-
-    /*
-     * Keep a stable non-null reference for callbacks.
-     */
-    const videoElement =
-      currentVideoElement;
-
-    videoElement.muted = true;
-    videoElement.playsInline = true;
-
-    const observer =
-      new IntersectionObserver(
-        (entries) => {
-          const entry =
-            entries[0];
-
-          if (!entry) {
-            return;
-          }
-
-          const isVisible =
-            entry.isIntersecting &&
-            entry.intersectionRatio >=
-              0.55;
-
-          isVisibleRef.current =
-            isVisible;
-
-          if (isVisible) {
-            void videoElement
-              .play()
-              .catch(() => {
-                setIsPlaying(false);
-              });
-
-            return;
-          }
-
-          videoElement.pause();
-        },
-        {
-          threshold: [
-            0,
-            0.25,
-            0.55,
-            0.75,
-            1,
-          ],
-        },
-      );
-
-    observer.observe(
-      cardElement,
-    );
-
-    function handleVisibilityChange() {
-      if (
-        document.visibilityState ===
-        "hidden"
-      ) {
-        videoElement.pause();
-
-        return;
-      }
-
-      if (isVisibleRef.current) {
-        void videoElement
-          .play()
-          .catch(() => {
-            setIsPlaying(false);
-          });
-      }
-    }
-
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibilityChange,
-    );
-
-    return () => {
-      observer.disconnect();
-
-      document.removeEventListener(
-        "visibilitychange",
-        handleVisibilityChange,
-      );
-
-      videoElement.pause();
-    };
-  }, [
-    videoUrl,
-    hasVideoError,
-  ]);
 
   /*
    * =========================================================
@@ -227,11 +103,13 @@ export default function FestivalReelCard({
         videoElement.paused ||
         videoElement.ended
       ) {
+        videoElement.dataset.manual = "play";
         await videoElement.play();
 
         return;
       }
 
+      videoElement.dataset.manual = "pause";
       videoElement.pause();
     } catch {
       setIsPlaying(false);
@@ -275,7 +153,6 @@ export default function FestivalReelCard({
 
   return (
     <article
-      ref={cardRef}
       className="festival-reel-card"
     >
       <div className="festival-reel-card__media">
@@ -291,7 +168,7 @@ export default function FestivalReelCard({
             muted={isMuted}
             playsInline
             loop
-            preload="metadata"
+            preload="none"
             onClick={
               togglePlayback
             }

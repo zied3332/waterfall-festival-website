@@ -28,6 +28,10 @@
   position: absolute;
   inset: 0;
   z-index: -5;
+  transform: scale(1.03);
+}
+
+.event-details-hero__background:empty {
   background:
     linear-gradient(
       90deg,
@@ -39,7 +43,6 @@
     url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=85&w=2200&auto=format&fit=crop");
   background-position: center;
   background-size: cover;
-  transform: scale(1.03);
 }
 
 .event-details-hero__art {

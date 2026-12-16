@@ -22,7 +22,7 @@ import {
 
 import EventPoster from "../components/events/EventPoster";
 import { formatEventDate, formatEventTime } from "../components/events/eventDates";
-import { getPublicEventBySlug } from "../services/events.service.ts";
+import { getPublicEventBySlug } from "../services/public.service";
 import type { Event } from "../types/event";
 
 import "./style/event-details.css";

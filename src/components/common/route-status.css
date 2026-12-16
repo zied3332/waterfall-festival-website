@@ -1,0 +1,23 @@
+.route-status {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(135deg, #090910, #11111b);
+}
+
+.route-status button {
+  cursor: pointer;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #6d28d9;
+}
+
+.route-status a {
+  color: #d8b4fe;
+  text-decoration: underline;
+}

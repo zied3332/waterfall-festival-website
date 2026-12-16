@@ -6,16 +6,17 @@ import "./EventListingCard.css";
 
 type Props = {
   event: Event;
+  lazy: boolean;
   onOpen: (event: Event) => void;
 };
 
-export default function EventListingCard({ event, onOpen }: Props) {
+export default function EventListingCard({ event, lazy, onOpen }: Props) {
   return (
     <article className="event-listing">
       <div className="event-listing__media">
         <EventPoster
           event={event}
-          lazy
+          lazy={lazy}
           className="event-listing__poster"
           fallback={<span>Event poster coming soon</span>}
         />

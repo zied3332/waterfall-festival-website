@@ -17,7 +17,7 @@ import {
 
 import { Link } from "react-router-dom";
 
-import { faqService } from "../services/faq.service";
+import { publicFaq } from "../services/public.service";
 import type { Faq } from "../types/faq";
 
 import "./style/compact-hero.css";
@@ -44,7 +44,7 @@ function FAQ() {
       setError(null);
 
       const data =
-        await faqService.getPublished();
+        await publicFaq.getPublished();
 
       setFaqs(data);
     } catch (loadError) {

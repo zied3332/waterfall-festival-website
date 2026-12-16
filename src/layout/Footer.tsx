@@ -219,6 +219,7 @@ const logoUrl =
               aria-label={`${festivalName} homepage`}
             >
               <img
+  loading="lazy"
   src={logoUrl}
   alt={`${festivalName} logo`}
   className="footer__logo"

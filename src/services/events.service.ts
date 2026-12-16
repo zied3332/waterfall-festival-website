@@ -6,9 +6,6 @@ import type {
   UpdateEventInput,
 } from "../types/event";
 
-const PUBLIC_EVENTS_ENDPOINT =
-  "/events";
-
 const ADMIN_EVENTS_ENDPOINT =
   "/admin/events";
 
@@ -58,46 +55,7 @@ export type UpdateHomepageEventSettingsInput = {
  * ============================================================
  */
 
-export function getPublicEvents(): Promise<
-  Event[]
-> {
-  return api.get<Event[]>(
-    PUBLIC_EVENTS_ENDPOINT,
-  );
-}
-
-export function getPublicEventBySlug(
-  slug: string,
-): Promise<Event> {
-  return api.get<Event>(
-    `${PUBLIC_EVENTS_ENDPOINT}/${slug}`,
-  );
-}
-
-/*
- * ============================================================
- * PUBLIC HOMEPAGE EVENT
- * ============================================================
- *
- * This is the single source of truth for:
- *
- * - Homepage
- * - Homepage popup
- * - Navbar Get Tickets button
- * - Other main-event CTAs
- *
- * The backend decides whether AUTO or MANUAL
- * mode is currently active.
- * ============================================================
- */
-
-export function getHomepageEvent(): Promise<
-  HomepageEventResponse
-> {
-  return api.get<HomepageEventResponse>(
-    `${PUBLIC_EVENTS_ENDPOINT}/homepage`,
-  );
-}
+export { getPublicEvents, getPublicEventBySlug, getHomepageEvent } from "./public.service";
 
 /*
  * ============================================================

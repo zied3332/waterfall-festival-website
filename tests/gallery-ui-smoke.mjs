@@ -141,7 +141,7 @@ try {
   await send('Page.navigate', { url: `${origin}/gallery` });
   await waitFor(() => evaluate(`document.querySelectorAll('.gallery-card').length === 3`), 'public gallery records');
   await waitFor(() => evaluate(`document.querySelector('.gallery-card img')?.naturalWidth > 0`), 'public image decoded across origins');
-  await waitFor(() => evaluate(`document.querySelector('.gallery-card video')?.videoWidth > 0`), 'public video decoded across origins');
+  await waitFor(() => evaluate(`document.querySelector('.gallery-card video')?.preload === 'none' && !!document.querySelector('.gallery-card video').poster`), 'grid uses poster before video playback');
   await waitFor(() => evaluate(`document.querySelector('.gallery-card .gallery-media-fallback') !== null`), 'public missing-image fallback');
   assert.equal(await evaluate(`[...document.querySelectorAll('.gallery-card img')].some(image => image.src.endsWith('.webm'))`), false);
   for (const [label, count] of [['Photos', 2], ['Videos', 1], ['Featured', 1], ['All moments', 3]]) {
@@ -168,9 +168,14 @@ try {
   await waitFor(() => evaluate(`document.querySelector('.gallery-lightbox__image')?.videoWidth > 0`), 'public video lightbox');
   assert.equal(await evaluate(`document.querySelector('.gallery-lightbox__image').controls`), true);
   await send('Page.navigate', { url: origin });
+  await waitFor(() => evaluate(`document.querySelector('.festival-reel-card video')?.videoWidth > 0`), 'homepage reel decoded');
+  async function reachHomeGallery() {
+    await waitFor(() => evaluate(`!!document.querySelector('#gallery-preview')`), 'homepage gallery anchor');
+    await evaluate(`document.querySelector('#gallery-preview').scrollIntoView({behavior: 'instant'})`);
+  }
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelectorAll('.gallery-preview-photo').length === 2`), 'homepage backend photos');
   await waitFor(() => evaluate(`document.querySelector('.gallery-preview-photo img')?.naturalWidth > 0`), 'homepage image decoded');
-  await waitFor(() => evaluate(`document.querySelector('.festival-reel-card video')?.videoWidth > 0`), 'homepage reel decoded');
   await evaluate(`document.querySelectorAll('.gallery-preview-photo')[1].scrollIntoView()`);
   await waitFor(() => evaluate(`document.querySelector('.gallery-preview-photo .gallery-media-fallback') !== null`), 'homepage failure shown without stock substitution');
   assert.equal(await evaluate(`[...document.querySelectorAll('.gallery-preview-photo img')].some(image => image.src.includes('/images/gallery/'))`), false);
@@ -179,6 +184,7 @@ try {
   await evaluate(`document.querySelector('.gallery-preview-lightbox__close').click()`);
   publicMode = 'album';
   await send('Page.reload');
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelectorAll('.gallery-preview-photo').length === 12`), '12-photo homepage limit');
   assert.equal(await evaluate(`document.querySelector('.gallery-preview-photo').getAttribute('aria-label')`), 'Open Album photo 14', 'existing featured-first ordering is preserved');
   assert.equal(await evaluate(`document.querySelector('.gallery-preview-card__featured') === null && document.querySelector('.gallery-preview-album--more') !== null`), true);
@@ -186,6 +192,7 @@ try {
   assert.equal(await evaluate(`document.querySelector('.gallery-preview-favorite').getAttribute('aria-pressed') === 'true' && !document.querySelector('.gallery-preview-lightbox').open`), true, 'favorite does not open the viewer');
   assert.deepEqual(await evaluate(`JSON.parse(localStorage.getItem('waterfall.gallery.favorites.v1'))`), ['114']);
   await send('Page.reload');
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelector('.gallery-preview-favorite')?.getAttribute('aria-pressed') === 'true'`), 'favorite survives reload');
   await evaluate(`document.querySelector('.gallery-preview-favorite').click(); document.querySelector('.gallery-preview-favorite').click()`);
   assert.deepEqual(await evaluate(`JSON.parse(localStorage.getItem('waterfall.gallery.favorites.v1'))`), ['114'], 'favorites remain unique');
@@ -218,6 +225,7 @@ try {
   assert.equal(await evaluate(`document.activeElement === document.querySelector('.gallery-preview-photo') && document.body.style.overflow !== 'hidden'`), true, 'focus and scrolling restored');
   await evaluate(`localStorage.setItem('waterfall.gallery.favorites.v1', 'invalid JSON')`);
   await send('Page.reload');
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelectorAll('.gallery-preview-photo').length === 12`), 'corrupt browser storage does not break the album');
   assert.equal(await evaluate(`document.querySelector('.gallery-preview-favorite').getAttribute('aria-pressed')`), 'false');
   await evaluate(`document.querySelector('.gallery-preview-cta').click()`);
@@ -225,6 +233,7 @@ try {
   await evaluate(`document.querySelector('.gallery-favorite').click()`);
   assert.equal(await evaluate(`document.querySelector('.gallery-lightbox').open`), false, 'public favorite does not open viewer');
   await send('Page.navigate', { url: origin });
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelector('[aria-label="Remove Album photo 1 from favorites"]')?.getAttribute('aria-pressed') === 'true'`), 'public favorites shared with homepage');
   await evaluate(`document.querySelector('[aria-label="Remove Album photo 1 from favorites"]').click(); document.querySelector('.gallery-preview-cta').click()`);
   await waitFor(() => evaluate(`document.querySelector('.gallery-filter:last-child')?.textContent === 'Favorites (0)' && document.querySelectorAll('.gallery-card').length === 15`), 'homepage removal synchronized to full Gallery');
@@ -274,9 +283,11 @@ try {
   await waitFor(() => evaluate(`document.activeElement === document.querySelector('.gallery-filter[aria-pressed="true"]')`), 'focus restored safely when opener disappears');
   publicMode = 'videos';
   await send('Page.navigate', { url: origin });
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelector('.gallery-preview-status')?.textContent.includes('No gallery photos')`), 'honest photo empty state for video-only API');
   publicMode = 'fail';
   await send('Page.reload');
+  await reachHomeGallery();
   await waitFor(() => evaluate(`document.querySelector('.gallery-preview-status')?.textContent.includes('could not be loaded')`), 'visible homepage API failure');
   publicMode = 'mixed';
   await send('Page.navigate', { url: `${origin}/admin/gallery` });

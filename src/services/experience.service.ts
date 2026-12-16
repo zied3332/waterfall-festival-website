@@ -18,9 +18,7 @@ import type {
 |--------------------------------------------------------------------------
 */
 
-export function getExperiencePage() {
-  return api.get<ExperiencePage>("/experience");
-}
+export { getExperiencePage } from "./public.service";
 
 /*
 |--------------------------------------------------------------------------

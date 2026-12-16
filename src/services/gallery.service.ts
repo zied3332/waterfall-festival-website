@@ -1,4 +1,5 @@
-import { api, getApiMediaUrl } from "./api.service";
+import { normalizeGalleryItem, normalizeGalleryItems } from "./public.service";
+import { api } from "./api.service";
 
 import type {
   GalleryBatchDeletionRequest,
@@ -59,49 +60,7 @@ export type UploadGalleryVideoInput = {
   eventId?: number;
 };
 
-function normalizeGalleryItem(item: GalleryImage): GalleryImage {
-  return {
-    ...item,
-    imageUrl: getApiMediaUrl(item.imageUrl) ?? "",
-    thumbnailUrl: getApiMediaUrl(item.thumbnailUrl),
-  };
-}
-
-function normalizeGalleryItems(items: GalleryImage[]): GalleryImage[] {
-  return items.map(normalizeGalleryItem);
-}
-
-export function getGallery(): Promise<
-  GalleryImage[]
-> {
-  return api.get<GalleryImage[]>(
-    "/gallery",
-  ).then(normalizeGalleryItems);
-}
-
-export function getGalleryImages(): Promise<
-  GalleryImage[]
-> {
-  return api.get<GalleryImage[]>(
-    "/gallery/images",
-  ).then(normalizeGalleryItems);
-}
-
-export function getGalleryVideos(): Promise<
-  GalleryImage[]
-> {
-  return api.get<GalleryImage[]>(
-    "/gallery/videos",
-  ).then(normalizeGalleryItems);
-}
-
-export function getHomepageVideos(): Promise<
-  GalleryImage[]
-> {
-  return api.get<GalleryImage[]>(
-    "/gallery/homepage-videos",
-  ).then(normalizeGalleryItems);
-}
+export { getGallery, getGalleryImages, getGalleryVideos, getHomepageVideos } from "./public.service";
 
 export function getAdminGallery(): Promise<
   GalleryImage[]

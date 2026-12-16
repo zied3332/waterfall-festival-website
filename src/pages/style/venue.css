@@ -56,12 +56,17 @@
   overflow: hidden;
 }
 
+.venue-map-card a {
+  display: block;
+  color: #6d28d9;
+  font-weight: 700;
+}
+
 .venue-map-image {
   display: block;
   width: 100%;
-  min-height: 420px;
-  max-height: 620px;
-  object-fit: cover;
+  height: auto;
+  margin-bottom: 12px;
   border-radius: 22px;
   background: #e5e7eb;
 }
@@ -226,9 +231,6 @@
     margin-top: 36px;
   }
 
-  .venue-map-image {
-    min-height: 360px;
-  }
 }
 
 @media (max-width: 600px) {
@@ -252,7 +254,6 @@
   }
 
   .venue-map-image {
-    min-height: 280px;
     border-radius: 16px;
   }
 

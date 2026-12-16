@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Camera, Film, Heart, Images, RotateCcw, Star, X 
 import { useGalleryViewer } from "../hooks/useGalleryViewer";
 import { useGalleryFavorites } from "../hooks/useGalleryFavorites";
 import GalleryMedia from "../components/gallery/GalleryMedia";
-import { getGallery } from "../services/gallery.service";
+import { getGallery } from "../services/public.service";
 import type { GalleryImage } from "../types/gallery";
 import "./style/gallery.css";
 
@@ -99,8 +99,9 @@ export default function Gallery() {
         </label>
       </div>
 
+      {isLoading && <p className="gallery-results-count">Loading moments...</p>}
       {isLoading && <div className="gallery-grid" role="status" aria-label="Loading gallery media" aria-busy="true">
-        {Array.from({ length: 12 }, (_, index) => <div key={index} className="gallery-skeleton" aria-hidden="true" />)}
+        {Array.from({ length: 4 }, (_, index) => <div key={index} className="gallery-skeleton" aria-hidden="true" />)}
       </div>}
       {!isLoading && error && <div className="gallery-state" role="alert">
         <Images size={32} aria-hidden="true" /><h2>The album couldn't load</h2><p>{error}</p>
@@ -117,7 +118,7 @@ export default function Gallery() {
           {visibleItems.map((item, index) => <article className="gallery-tile" key={item.id}>
             <button type="button" data-gallery-id={item.id} className={`gallery-card${item.isFeatured ? " gallery-card--featured" : ""}`}
               aria-label={`Open ${item.title}`} aria-haspopup="dialog" onClick={event => { openerRef.current = event.currentTarget; setViewerItems([...filteredItems]); setSelectedIndex(index); }}>
-              <GalleryMedia mediaType={item.mediaType} src={item.imageUrl} poster={item.thumbnailUrl}
+              <GalleryMedia preload={item.thumbnailUrl || index >= 4 ? "none" : "metadata"} mediaType={item.mediaType} src={item.imageUrl} poster={item.thumbnailUrl}
                 alt={item.altText || item.title} className="gallery-card__image" loading={index < 4 ? "eager" : "lazy"} decoding="async" />
               <span className="gallery-card__shade" aria-hidden="true" />
               {item.mediaType === "VIDEO" && <span className="gallery-card__type"><Film size={12} aria-hidden="true" />Video</span>}

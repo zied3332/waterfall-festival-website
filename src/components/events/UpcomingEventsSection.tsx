@@ -23,7 +23,7 @@ import { Navigation } from "swiper/modules";
 
 import EventCard from "./EventCard";
 
-import { getPublicEvents } from "../../services/events.service";
+import { getPublicEvents } from "../../services/public.service";
 import type { Event } from "../../types/event";
 
 import "swiper/css";

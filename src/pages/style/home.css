@@ -861,3 +861,8 @@
     transition: none;
   }
 }
+
+.home-section-placeholder {
+  min-height: 65svh;
+  background: #060710;
+}

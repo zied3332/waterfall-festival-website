@@ -27,10 +27,10 @@ import {
   XCircle,
 } from "lucide-react";
 
-import {
-  getPublicTickets,
-  type TicketEventSummary,
-  type TicketPreview,
+import { getPublicTickets } from "../services/public.service";
+import type {
+  TicketEventSummary,
+  TicketPreview,
 } from "../services/ticket.service";
 
 import "./style/tickets.css";

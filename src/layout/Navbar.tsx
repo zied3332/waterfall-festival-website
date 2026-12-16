@@ -33,7 +33,7 @@ import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
 
 import {
   getHomepageEvent,
-} from "../services/events.service";
+} from "../services/public.service";
 
 import "./Navbar.css";
 
@@ -297,6 +297,7 @@ export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
             aria-label={`${festivalName} homepage`}
           >
             <img
+              loading="lazy"
               src={desktopLogo}
               alt={festivalName}
               className="navbar__logo"

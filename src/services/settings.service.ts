@@ -1,7 +1,6 @@
 import { api } from "./api.service";
 
 import type {
-  PublicWebsiteSettings,
   UpdateWebsiteSettingsDto,
   WebsiteSettings,
 } from "../types/settings";
@@ -19,8 +18,4 @@ export function updateAdminSettings(
   );
 }
 
-export function getPublicSettings(): Promise<PublicWebsiteSettings> {
-  return api.get<PublicWebsiteSettings>(
-    "/settings/public",
-  );
-}
+export { getPublicSettings } from "./public.service";

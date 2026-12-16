@@ -189,13 +189,43 @@ function prepareBody(
   );
 }
 
+// Only anonymous public reads are eligible for concurrent sharing.
+const sharedReads = new Set([
+  "/events", "/events/homepage", "/settings/public", "/gallery",
+  "/gallery/homepage-videos", "/faq", "/experience",
+]);
+const pending = new Map<string, Promise<unknown>>();
+
+// Navbar can finish before the homepage or birthday route chunk mounts.
+// Bridge only that short interval, never a scheduled event change.
+let mainEvent: { data: unknown; expires: number } | undefined;
+
 export const api = {
   get<T>(
     endpoint: string,
   ) {
-    return request<T>(
-      endpoint,
-    );
+    if (!sharedReads.has(endpoint) || getAccessToken()) {
+      return request<T>(endpoint);
+    }
+
+    if (endpoint === "/events/homepage" && mainEvent && Date.now() < mainEvent.expires) {
+      return Promise.resolve(mainEvent.data as T);
+    }
+
+    const current = pending.get(endpoint);
+    if (current) return current as Promise<T>;
+
+    const result = request<T>(endpoint).then((data) => {
+      if (endpoint === "/events/homepage" && data && typeof data === "object" && "event" in data) {
+        const switchAt = "switchAt" in data && typeof data.switchAt === "string"
+          ? Date.parse(data.switchAt)
+          : Infinity;
+        mainEvent = { data, expires: Math.min(Date.now() + 3000, switchAt) };
+      }
+      return data;
+    }).finally(() => pending.delete(endpoint));
+    pending.set(endpoint, result);
+    return result;
   },
 
   post<T>(

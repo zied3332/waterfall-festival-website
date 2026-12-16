@@ -28,7 +28,7 @@ import {
 
 import {
   getHomepageEvent,
-} from "../services/events.service";
+} from "../services/public.service";
 
 import {
   getApiMediaUrl,
@@ -507,6 +507,7 @@ function BirthdayFreeEntry() {
                 >
                   {posterUrl ? (
                     <img
+                      loading="lazy"
                       src={posterUrl}
                       alt={`${mainEvent.title} poster`}
                     />

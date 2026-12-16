@@ -17,9 +17,9 @@ import {
 
 import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
 
-import {
-  sendContactMessage,
-  type CreateContactMessageDto,
+import { sendContactMessage } from "../services/public.service";
+import type {
+  CreateContactMessageDto,
 } from "../services/contact.service";
 
 import {

@@ -12,7 +12,7 @@ import {
 import EventListingCard from "../components/events/EventListingCard";
 import EventDetailsModal from "../components/events/EventDetailsModal";
 
-import { getPublicEvents } from "../services/events.service";
+import { getPublicEvents } from "../services/public.service";
 import type { Event } from "../types/event";
 
 import "./style/compact-hero.css";
@@ -202,10 +202,11 @@ function Events() {
               !error &&
               events.length > 0 && (
                 <div className="events-grid">
-                  {events.map((event) => (
+                  {events.map((event, index) => (
                     <EventListingCard
                       key={event.id}
                       event={event}
+                      lazy={index > 0}
                       onOpen={handleOpenEvent}
                     />
                   ))}

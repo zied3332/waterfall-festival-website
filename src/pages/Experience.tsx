@@ -16,11 +16,7 @@ import {
 
 import "./style/experience.css";
 
-import gallery1 from "../../assets/gallery-1.jpg";
-import gallery2 from "../../assets/gallery-2.jpg";
-import gallery3 from "../../assets/gallery-3.jpg";
-import gallery4 from "../../assets/gallery-4.jpg";
-import gallery5 from "../../assets/gallery-5.jpg";
+import { gallery1, gallery2, gallery3, gallery4, gallery5, photoSources } from "../components/experience/photos";
 
 const experiences = [
   {
@@ -222,7 +218,7 @@ function Experience() {
                     <div className="experience-card__image-wrapper">
                       <img
                         className="experience-card__image"
-                        src={item.image}
+                        {...photoSources(item.image)}
                         alt={item.title}
                         loading="lazy"
                         decoding="async"
@@ -297,7 +293,7 @@ function Experience() {
             <div className="experience-story__image-wrapper">
               <img
                 className="experience-story__image"
-                src={gallery3}
+                {...photoSources(gallery3)}
                 alt="Festival visitors enjoying Waterfall Festival"
                 loading="lazy"
                 decoding="async"

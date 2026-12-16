@@ -14,7 +14,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-import { faqService } from "../../services/faq.service";
+import { publicFaq } from "../../services/public.service";
 import type { Faq } from "../../types/faq";
 
 import "./faq-preview.css";
@@ -56,7 +56,7 @@ function FAQPreviewSection() {
       setError(null);
 
       const publishedFaqs =
-        await faqService.getPublished();
+        await publicFaq.getPublished();
 
       const previewFaqs =
         publishedFaqs.slice(

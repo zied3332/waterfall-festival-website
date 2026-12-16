@@ -70,14 +70,7 @@ export type DeleteContactMessageResponse = {
   message: string;
 };
 
-export function sendContactMessage(
-  data: CreateContactMessageDto,
-) {
-  return api.post<CreateContactMessageResponse>(
-    "/contact",
-    data,
-  );
-}
+export { sendContactMessage } from "./public.service";
 
 export function getAdminMessages() {
   return api.get<AdminMessagesResponse>(

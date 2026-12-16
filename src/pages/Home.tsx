@@ -1,5 +1,6 @@
 
 import {
+  lazy,
   useEffect,
   useState,
 } from "react";
@@ -17,16 +18,18 @@ import {
 
 import {
   getHomepageEvent,
-} from "../services/events.service";
+} from "../services/public.service";
 
-import UpcomingEventsSection from "../components/events/UpcomingEventsSection";
-import ExperiencePreviewSection from "../components/experience/ExperiencePreviewSection";
 import FestivalReelsSection from "../components/home/FestivalReelsSection";
-import PremiumExperiencesSection from "../components/home/PremiumExperiencesSection";
-import GalleryPreviewSection from "../components/gallery/GalleryPreviewSection";
-import FAQPreviewSection from "../components/faq/FAQPreviewSection";
 
+import DeferredSection from "../components/home/DeferredSection";
 import "./style/home.css";
+
+const UpcomingEventsSection = lazy(() => import("../components/events/UpcomingEventsSection"));
+const ExperiencePreviewSection = lazy(() => import("../components/experience/ExperiencePreviewSection"));
+const PremiumExperiencesSection = lazy(() => import("../components/home/PremiumExperiencesSection"));
+const GalleryPreviewSection = lazy(() => import("../components/gallery/GalleryPreviewSection"));
+const FAQPreviewSection = lazy(() => import("../components/faq/FAQPreviewSection"));
 
 /*
  * ============================================================
@@ -296,36 +299,27 @@ function Home() {
           ====================================================== */}
 
       {eventsEnabled && (
-        <div
-          id="upcoming-events"
-          className="home-section-anchor"
-        >
+        <DeferredSection id="upcoming-events">
           <UpcomingEventsSection />
-        </div>
+        </DeferredSection>
       )}
 
       {/* ======================================================
           PREMIUM EXPERIENCES
           ====================================================== */}
 
-      <div
-        id="premium-experiences"
-        className="home-section-anchor"
-      >
+      <DeferredSection id="premium-experiences">
         <PremiumExperiencesSection />
-      </div>
+      </DeferredSection>
 
       {/* ======================================================
           GALLERY
           ====================================================== */}
 
       {galleryEnabled && (
-        <div
-          id="gallery-preview"
-          className="home-section-anchor"
-        >
+        <DeferredSection id="gallery-preview">
           <GalleryPreviewSection />
-        </div>
+        </DeferredSection>
       )}
 
       {/* ======================================================
@@ -333,12 +327,9 @@ function Home() {
           ====================================================== */}
 
       {experienceEnabled && (
-        <div
-          id="experience-preview"
-          className="home-section-anchor"
-        >
+        <DeferredSection id="experience-preview">
           <ExperiencePreviewSection />
-        </div>
+        </DeferredSection>
       )}
 
       {/* ======================================================
@@ -346,12 +337,9 @@ function Home() {
           ====================================================== */}
 
       {faqEnabled && (
-        <div
-          id="faq-preview"
-          className="home-section-anchor"
-        >
+        <DeferredSection id="faq-preview">
           <FAQPreviewSection />
-        </div>
+        </DeferredSection>
       )}
     </>
   );

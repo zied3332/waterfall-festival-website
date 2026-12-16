@@ -35,6 +35,8 @@
 .gallery-footer { padding: 44px 0; text-align: center; }
 .gallery-footer span { color: #d9c2ff; font-size: .85rem; }
 .gallery-footer p { color: #8f8da4; font-size: .75rem; }
+/* Reserve one responsive row even for a small album. */
+.gallery-grid[aria-busy] { grid-template-rows: auto; grid-auto-rows: 0; row-gap: 0; overflow: hidden; }
 .gallery-skeleton { animation: gallery-page-pulse 1.4s ease-in-out infinite alternate; }
 .gallery-page button:focus-visible, .gallery-page select:focus-visible, .gallery-lightbox button:focus-visible { outline: 3px solid #dec5ff; outline-offset: -3px; }
 .gallery-lightbox { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); border: 0; background: #050509; color: #fff; overscroll-behavior: contain; }

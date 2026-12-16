@@ -8,6 +8,7 @@ import {
 
 import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
 
+import mapPreview from "./style/festival-map-preview.webp";
 import festivalMap from "./style/festival-map.png";
 
 import {
@@ -66,11 +67,22 @@ function Venue({ openChat }: { openChat?: MouseEventHandler<HTMLButtonElement> }
 
         <div className="venue-grid">
           <div className="venue-map-card">
-            <img
-              src={festivalMap}
-              alt={`${festivalName} venue map`}
-              className="venue-map-image"
-            />
+            <a href={festivalMap} target="_blank" rel="noopener noreferrer">
+              <img
+                src={mapPreview}
+                width={1536}
+                height={1024}
+                fetchPriority="high"
+                alt={`${festivalName} venue map`}
+                className="venue-map-image"
+                onError={(event) => {
+                  if (event.currentTarget.getAttribute("src") !== festivalMap) {
+                    event.currentTarget.src = festivalMap;
+                  }
+                }}
+              />
+              View full-resolution map
+            </a>
           </div>
 
           <div className="venue-info-card">

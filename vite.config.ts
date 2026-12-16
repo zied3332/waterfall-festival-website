@@ -9,6 +9,20 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            // Avoid separate network round trips for tiny shared icons and utilities.
+            { name: "shell", tags: ["$initial"] },
+            { name: "shell", test: /lucide-react/, minShareCount: 2 },
+          ],
+        },
+      },
+    },
+  },
+
   resolve: {
     alias: {
       "@": path.resolve(

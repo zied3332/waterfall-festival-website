@@ -6,19 +6,11 @@ import type {
 
 import { api } from "./api.service";
 
-const PUBLIC_FAQ_ENDPOINT = "/faq";
+import { publicFaq } from "./public.service";
 const ADMIN_FAQ_ENDPOINT = "/admin/faq";
 
 export const faqService = {
-  getPublished() {
-    return api.get<Faq[]>(PUBLIC_FAQ_ENDPOINT);
-  },
-
-  getPublishedById(id: number) {
-    return api.get<Faq>(
-      `${PUBLIC_FAQ_ENDPOINT}/${id}`,
-    );
-  },
+  ...publicFaq,
 
   getAll() {
     return api.get<Faq[]>(ADMIN_FAQ_ENDPOINT);
