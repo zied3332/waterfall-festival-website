@@ -94,8 +94,8 @@ function GalleryPreviewSection() {
                           openerRef.current = event.currentTarget;
                           setSelectedIndex(index);
                         }}>
-                        <GalleryMedia src={item.imageUrl} alt={item.altText ?? item.title}
-                          loading="lazy" decoding="async" className="gallery-preview-photo__image" />
+                        <GalleryMedia preview poster={item.thumbnailUrl} src={item.imageUrl} alt={item.altText ?? item.title}
+                          fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="gallery-preview-photo__image" />
                       </button>
                       <button type="button" className="gallery-preview-favorite" aria-pressed={isFavorite}
                         aria-label={`${isFavorite ? "Remove" : "Add"} ${item.title} ${isFavorite ? "from" : "to"} favorites`}

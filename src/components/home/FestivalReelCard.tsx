@@ -33,8 +33,9 @@ export default function FestivalReelCard({
   const [hasVideoError, setHasVideoError] =
     useState(false);
 
-  const [isPlaying, setIsPlaying] =
-    useState(false);
+  const [status, setStatus] = useState<"paused" | "loading" | "buffering" | "playing">("paused");
+  const [hasFrame, setHasFrame] = useState(false);
+  const isPlaying = status !== "paused";
 
   const [isMuted, setIsMuted] =
     useState(true);
@@ -77,7 +78,7 @@ export default function FestivalReelCard({
     );
 
     setHasVideoError(true);
-    setIsPlaying(false);
+    setStatus("paused");
   }
 
   /*
@@ -112,7 +113,7 @@ export default function FestivalReelCard({
       videoElement.dataset.manual = "pause";
       videoElement.pause();
     } catch {
-      setIsPlaying(false);
+      setStatus("paused");
     }
   }
 
@@ -175,14 +176,24 @@ export default function FestivalReelCard({
             onError={
               handleVideoError
             }
-            onPlay={() => {
-              setIsPlaying(true);
+            onPlay={() => setStatus("loading")}
+            onLoadedData={() => setHasFrame(true)}
+            onPlaying={() => {
+              setHasFrame(true);
+              setStatus("playing");
+            }}
+            onWaiting={event => {
+              if (!event.currentTarget.paused) setStatus(hasFrame ? "buffering" : "loading");
+            }}
+            onStalled={event => {
+              const video = event.currentTarget;
+              if (!video.paused && video.readyState < 3) setStatus(hasFrame ? "buffering" : "loading");
             }}
             onPause={() => {
-              setIsPlaying(false);
+              setStatus("paused");
             }}
             onEnded={() => {
-              setIsPlaying(false);
+              setStatus("paused");
             }}
             aria-label={
               video.altText ??
@@ -199,6 +210,11 @@ export default function FestivalReelCard({
 
         {!hasVideoError && videoUrl && (
           <>
+            {(status === "loading" || status === "buffering" || (!posterUrl && !hasFrame)) && (
+              <span className="festival-reel-card__status" role="status">
+                {status === "buffering" ? "Buffering..." : status === "loading" ? "Loading video..." : "Play video"}
+              </span>
+            )}
             <button
               type="button"
               className={`festival-reel-card__play ${

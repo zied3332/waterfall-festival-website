@@ -11,7 +11,7 @@ type GalleryFilter = "all" | "featured" | "photos" | "videos" | "favorites";
 
 const PAGE_SIZE = 24;
 
-export default function Gallery() {
+export default function Gallery({ initialGallery }: { initialGallery: typeof getGallery }) {
   const { favorites, toggleFavorite, favoriteNotice } = useGalleryFavorites();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [items, setItems] = useState<GalleryImage[]>([]);
@@ -37,11 +37,11 @@ export default function Gallery() {
 
   useEffect(() => {
     let active = true;
-    getGallery().then(data => { if (active) setItems(data); })
+    initialGallery().then(data => { if (active) setItems(data); })
       .catch((error: unknown) => { if (active) setError(error instanceof Error ? error.message : "Gallery media could not be loaded."); })
       .finally(() => { if (active) setIsLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [initialGallery]);
 
   const events = useMemo(() => [...new Set(items.map(item => item.event?.title).filter((title): title is string => Boolean(title)))].sort(), [items]);
   const filteredItems = useMemo(() => items.filter(item =>
@@ -51,6 +51,7 @@ export default function Gallery() {
     && (filter !== "photos" || item.mediaType === "IMAGE")
     && (filter !== "videos" || item.mediaType === "VIDEO")), [items, filter, event, favorites]);
   const visibleItems = filteredItems.slice(0, visibleCount);
+  const firstPhoto = visibleItems.findIndex(item => item.mediaType === "IMAGE");
   useLayoutEffect(() => {
     if (nextFocusId.current === null) return;
     gridRef.current?.querySelector<HTMLButtonElement>(`[data-gallery-id="${nextFocusId.current}"]`)?.focus();
@@ -118,8 +119,8 @@ export default function Gallery() {
           {visibleItems.map((item, index) => <article className="gallery-tile" key={item.id}>
             <button type="button" data-gallery-id={item.id} className={`gallery-card${item.isFeatured ? " gallery-card--featured" : ""}`}
               aria-label={`Open ${item.title}`} aria-haspopup="dialog" onClick={event => { openerRef.current = event.currentTarget; setViewerItems([...filteredItems]); setSelectedIndex(index); }}>
-              <GalleryMedia preload={item.thumbnailUrl || index >= 4 ? "none" : "metadata"} mediaType={item.mediaType} src={item.imageUrl} poster={item.thumbnailUrl}
-                alt={item.altText || item.title} className="gallery-card__image" loading={index < 4 ? "eager" : "lazy"} decoding="async" />
+              <GalleryMedia preview preload="none" mediaType={item.mediaType} src={item.imageUrl} poster={item.thumbnailUrl}
+                alt={item.altText || item.title} className="gallery-card__image" fetchPriority={index === firstPhoto ? "high" : "auto"} decoding="async" />
               <span className="gallery-card__shade" aria-hidden="true" />
               {item.mediaType === "VIDEO" && <span className="gallery-card__type"><Film size={12} aria-hidden="true" />Video</span>}
               {item.isFeatured && <span className="gallery-card__featured"><Star size={12} aria-hidden="true" />Featured</span>}
@@ -137,7 +138,12 @@ export default function Gallery() {
           <small>Photos are loaded as you explore. Favorites stay saved in this browser.</small>
         </div>}
       </>}
-      <footer className="gallery-footer"><span>Nature. Music. Memories.</span><p>Made at Waterfall Festival, Koh Phangan.</p></footer>
+      {!isLoading && (
+        <footer className="gallery-footer">
+          <span>Nature. Music. Memories.</span>
+          <p>Made at Waterfall Festival, Koh Phangan.</p>
+        </footer>
+      )}
     </section>
 
     <dialog ref={dialogRef} className="gallery-lightbox" aria-label="Festival media viewer" onCancel={event => { event.preventDefault(); closeViewer(); }}

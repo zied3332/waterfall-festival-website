@@ -1,10 +1,12 @@
 ﻿import { useState, type ImgHTMLAttributes } from "react";
 import { ImageOff, VideoOff } from "lucide-react";
 import { getApiMediaUrl } from "../../services/api.service";
+import { usePreviewSlot } from "./usePreviewSlot";
 import "./gallery-media.css";
 
 type GalleryMediaProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "onError"> & {
   src?: string | null;
+  preview?: boolean;
   poster?: string | null;
   mediaType?: "IMAGE" | "VIDEO";
   controls?: boolean;
@@ -16,16 +18,28 @@ type GalleryMediaProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "onEr
 };
 
 /** A failed asset stays associated with its real record; never substitute another photo. */
-export default function GalleryMedia({ src, poster, alt, mediaType = "IMAGE", controls = false, muted = true, autoPlay = false, playsInline = true, preload = "metadata", className = "", fallbackClassName = "", ...imageProps }: GalleryMediaProps) {
+export default function GalleryMedia(props: GalleryMediaProps) {
+  return <Media key={JSON.stringify([props.mediaType, props.src, props.poster])} {...props} />;
+}
+
+function Media({ src, poster, preview, alt, mediaType = "IMAGE", controls = false, muted = true, autoPlay = false, playsInline = true, preload = "metadata", className = "", fallbackClassName = "", ...imageProps }: GalleryMediaProps) {
   const url = getApiMediaUrl(src);
-  const sourceKey = `${mediaType}:${url}`;
-  const [failedSource, setFailedSource] = useState<string>();
+  const thumbnail = getApiMediaUrl(poster);
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [retryOriginal, setRetryOriginal] = useState(false);
+  const useThumbnail = preview && thumbnail !== null && thumbnail !== url && !retryOriginal;
+  const { image, ready, release } = usePreviewSlot(
+    !!preview && mediaType === "IMAGE" && !!url && !loaded && !failed,
+    imageProps.fetchPriority === "high",
+  );
   const label = alt?.trim() || (mediaType === "VIDEO" ? "Gallery video" : "Gallery image");
   function handleError() {
     console.warn(`Gallery ${mediaType.toLowerCase()} could not load: ${label}`, url);
-    setFailedSource(sourceKey);
+    release.current();
+    setFailed(true);
   }
-  if (!url || failedSource === sourceKey) {
+  if (!url || failed) {
     const Icon = mediaType === "VIDEO" ? VideoOff : ImageOff;
     return <div className={`gallery-media-fallback ${className} ${fallbackClassName}`} role="img" aria-label={`${label}: ${mediaType === "VIDEO" ? "video" : "image"} unavailable`}>
       <Icon size={24} aria-hidden="true" />
@@ -34,9 +48,26 @@ export default function GalleryMedia({ src, poster, alt, mediaType = "IMAGE", co
     </div>;
   }
   if (mediaType === "VIDEO") {
-    return <video key={url} className={className} src={url} poster={getApiMediaUrl(poster) ?? undefined}
+    return <video key={url} className={className} src={url} poster={thumbnail ?? undefined}
+      data-no-poster={(preview && !thumbnail) || undefined}
       controls={controls} muted={muted} autoPlay={autoPlay} playsInline={playsInline} preload={preload}
       onError={handleError} aria-label={label} />;
   }
-  return <img {...imageProps} className={className} src={url} alt={label} onError={handleError} />;
+  const source = useThumbnail ? thumbnail : url;
+  function finish() {
+    release.current();
+    setLoaded(true);
+  }
+
+  return (
+    <img {...imageProps} ref={image} className={className}
+      src={ready ? source : undefined} alt={ready ? label : ""}
+      data-gallery-loading={!loaded || undefined}
+      onLoad={finish}
+      onError={() => {
+        if (useThumbnail) setRetryOriginal(true);
+        else handleError();
+      }}
+    />
+  );
 }

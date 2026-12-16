@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useState,
+  useRef,
 } from "react";
 
 import {
@@ -15,6 +16,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 
+import { getGallery } from "./services/public.service";
 import ProtectedRoute from "./admin/components/ProtectedRoute";
 
 import FloatingChat from "./components/chat/FloatingChat";
@@ -60,6 +62,28 @@ const Experience = lazy(() => import("./pages/Experience"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Home = lazy(() => import("./pages/Home"));
 const Gallery = lazy(() => import("./pages/Gallery"));
+
+// Commit the route shell while its chunk is pending. Share the initial
+// request only within this visit, including StrictMode effect replays.
+function GalleryRoute() {
+  const pending = useRef<ReturnType<typeof getGallery> | null>(null);
+  const initialGallery = useCallback(() => pending.current ??= getGallery(), []);
+  useEffect(() => {
+    void initialGallery().catch(() => {
+      // Gallery presents the error and retries with a fresh request.
+    });
+  }, [initialGallery]);
+
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <Gallery initialGallery={initialGallery} />
+    </Suspense>
+  );
+}
+
+function RouteLoading() {
+  return <div className="route-status" role="status">Loading page...</div>;
+}
 const Tickets = lazy(() => import("./pages/Tickets"));
 const Venue = lazy(() => import("./pages/Venue"));
 
@@ -212,7 +236,7 @@ function AppContent() {
 
       <main inert={moreOpen}>
         <RouteBoundary key={isAdminPage ? "admin" : location.pathname}>
-          <Suspense fallback={<div className="route-status" role="status">Loading page...</div>}>
+          <Suspense fallback={<RouteLoading />}>
             <Routes>
           {/* =========================
               Public routes
@@ -270,7 +294,7 @@ function AppContent() {
           <Route
             path="/gallery"
             element={
-              <Gallery />
+              <GalleryRoute />
             }
           />
 

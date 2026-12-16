@@ -24,3 +24,15 @@
 .gallery-lightbox__image-wrapper > .gallery-media-fallback { width: 100%; min-height: 45vh; }
 .gallery-card__type { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.7rem; }
 .gallery-preview-card .gallery-media-fallback { width: 100%; min-height: 220px; }
+
+/* Paint behind the image so even a cached frame is never obscured. */
+img[data-gallery-loading] {
+  background: linear-gradient(105deg, #211933 35%, #44315d 50%, #211933 65%) 0 0 / 250% 100%;
+}
+video[data-no-poster] {
+  background: radial-gradient(circle at center, #503076, #151024);
+}
+@media (prefers-reduced-motion: no-preference) {
+  img[data-gallery-loading] { animation: gallery-loading 1.8s linear infinite; }
+}
+@keyframes gallery-loading { to { background-position: -165% 0; } }

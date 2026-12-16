@@ -21,6 +21,8 @@ let deleteCalls = 0;
 let lastPatch;
 let operation;
 const requests = [];
+let releasePreview;
+const previewGate = new Promise(resolve => { releasePreview = resolve; });
 const allowedPublicMedia = new Set();
 const apiServer = createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -66,6 +68,11 @@ const apiServer = createServer(async (req, res) => {
     lastPatch = JSON.parse(body);
     items[0] = { ...items[0], ...lastPatch };
     return json(items[0]);
+  }
+  if (req.url === '/uploads/preview.svg') {
+    await previewGate;
+    res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=300' });
+    return res.end('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="purple"/></svg>');
   }
   if (req.url === '/uploads/photo.svg') { res.writeHead(200, { 'Content-Type': 'image/svg+xml' }); return res.end('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250"><rect width="400" height="250" fill="#6548d8"/></svg>'); }
   if (req.url?.startsWith('/uploads/')) return json({ message: 'Missing fixture media' }, 404);
@@ -138,9 +145,13 @@ try {
     recorder.start(); setTimeout(() => { context.fillStyle = '#22d3ee'; context.fillRect(0,0,160,90); }, 80); setTimeout(() => recorder.stop(), 250);
   })`);
   fixtureVideo = Buffer.from(encodedVideo, 'base64');
+  items[0].thumbnailUrl = '/uploads/preview.svg';
   await send('Page.navigate', { url: `${origin}/gallery` });
   await waitFor(() => evaluate(`document.querySelectorAll('.gallery-card').length === 3`), 'public gallery records');
-  await waitFor(() => evaluate(`document.querySelector('.gallery-card img')?.naturalWidth > 0`), 'public image decoded across origins');
+  await waitFor(() => evaluate(`document.querySelector('.gallery-card img[data-gallery-loading]')?.src.endsWith('/preview.svg')`), 'pending tile uses supplied thumbnail');
+  assert.equal(await evaluate(`document.querySelector('.gallery-card img').fetchPriority`), 'high');
+  releasePreview();
+  await waitFor(() => evaluate(`document.querySelector('.gallery-card img:not([data-gallery-loading])')?.naturalWidth === 100`), 'thumbnail decoded and placeholder cleared');
   await waitFor(() => evaluate(`document.querySelector('.gallery-card video')?.preload === 'none' && !!document.querySelector('.gallery-card video').poster`), 'grid uses poster before video playback');
   await waitFor(() => evaluate(`document.querySelector('.gallery-card .gallery-media-fallback') !== null`), 'public missing-image fallback');
   assert.equal(await evaluate(`[...document.querySelectorAll('.gallery-card img')].some(image => image.src.endsWith('.webm'))`), false);
@@ -148,6 +159,8 @@ try {
     await evaluate(`[...document.querySelectorAll('.gallery-filter')].find(button => button.textContent.trim() === ${JSON.stringify(label)}).click()`);
     await waitFor(() => evaluate(`document.querySelectorAll('.gallery-card').length === ${count}`), `public ${label} filter`);
   }
+  await waitFor(() => evaluate(`document.querySelector('.gallery-card img:not([data-gallery-loading])')?.naturalWidth === 100`), 'cached thumbnail visible after filter remount');
+  assert.equal(requests.filter(path => path === 'GET /uploads/preview.svg').length, 1);
   for (const [width, columns] of [[320, 2], [375, 2], [768, 3], [1024, 4], [1365, 4]]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('.gallery-grid')).gridTemplateColumns.split(' ').length`), columns);
@@ -162,7 +175,7 @@ try {
     await writeFile(process.env.GALLERY_PUBLIC_SCREENSHOT, Buffer.from(screenshot.data, 'base64'));
   }
   await evaluate(`document.querySelector('.gallery-card--featured').click()`);
-  await waitFor(() => evaluate(`document.querySelector('.gallery-lightbox__image')?.naturalWidth > 0`), 'featured image lightbox');
+  await waitFor(() => evaluate(`document.querySelector('.gallery-lightbox__image')?.naturalWidth === 400`), 'featured lightbox uses the original image');
   await evaluate(`document.querySelector('.gallery-lightbox__close').click()`);
   await evaluate(`document.querySelector('.gallery-card video').closest('button').click()`);
   await waitFor(() => evaluate(`document.querySelector('.gallery-lightbox__image')?.videoWidth > 0`), 'public video lightbox');

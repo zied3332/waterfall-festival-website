@@ -20,7 +20,10 @@ export function useReelPlayback(
     let active: HTMLVideoElement | undefined;
 
     function select(reel?: HTMLVideoElement) {
-      if (active !== reel) active?.pause();
+      if (active && active !== reel) {
+        active.pause();
+        active.preload = "none";
+      }
       active = reel;
     }
 
@@ -57,6 +60,14 @@ export function useReelPlayback(
       update();
     }, { threshold: 0.45 });
 
+    // Start only the first visible candidate before the observer's first callback.
+    const first = reels[0];
+    const bounds = first?.getBoundingClientRect();
+    if (bounds && bounds.top < innerHeight && bounds.bottom > 0 &&
+        !document.hidden && !motion.matches && !connection?.saveData) {
+      select(first);
+      first.preload = "metadata";
+    }
     reels.forEach((video) => observer.observe(video));
     container.addEventListener("play", handlePlay, true);
     container.addEventListener("error", update, true);

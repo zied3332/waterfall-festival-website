@@ -851,3 +851,18 @@
 @media (max-width: 390px) {
   .festival-reels__empty { min-height: calc(min(146vw, 560px) + 36px); }
 }
+
+.festival-reel-card__status {
+  position: absolute;
+  z-index: 2;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #100b20db;
+  color: white;
+  font-size: 0.85rem;
+}
