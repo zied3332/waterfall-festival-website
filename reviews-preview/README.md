@@ -1,0 +1,10 @@
+# Homepage reviews
+
+Run npm run dev and open /?previewReviews=all. Scroll to the section between Experience and FAQ. The sample numbers and layout text are synthetic. The preview link exercises the existing Maps venue search. No Google reviews were retrieved. The other variants are ?previewReviews=cards (no aggregate or link), ?previewReviews=empty and ?previewReviews=missing. The normal homepage and production builds omit the entire section.
+
+## Authentic data integration
+
+1. Confirm the festival's Google Business Profile and Place ID with the venue. The current search URL and website settings alone do not verify ownership or identify a reviews feed.
+2. In a separately approved backend change, use [Place Details (New)](https://developers.google.com/maps/documentation/places/web-service/place-details) with a restricted server-side credential and a minimal field mask. Evaluate billing, quota, privacy and regional terms first. Request the listing link, rating, userRatingCount, reviews and required attributions. Never derive an overall rating or total from the limited review sample.
+3. Map verified results to the GoogleReviews view model. Keep review text intact, preserve author, publication time, individual rating, photo and available author/review links. Validate external URLs and timestamps. Omit missing aggregate fields. Check [Google Maps attribution and Places policies](https://developers.google.com/maps/documentation/places/web-service/policies) before launch, including approved branding, author and third-party credits, ordering disclosures, language, storage and caching limits. Extend the presentation for any additional required attribution before enabling it.
+4. Replace the development gate with an authorized source availability check. Keep the lazy section and request data only as it approaches the viewport. Share concurrent reads without retaining content beyond permitted limits. Hide the section and its reserved space on errors or empty results. Test the actual listing and attribution destinations before release.
