@@ -73,10 +73,9 @@ function FooterLinkGroup({
 
 type FooterProps = {
   openChat?: MouseEventHandler<HTMLButtonElement>;
-  inert: boolean;
 };
 
-function Footer({ openChat, inert }: FooterProps) {
+function Footer({ openChat }: FooterProps) {
   const { settings } =
     useWebsiteSettings();
 
@@ -199,7 +198,7 @@ const logoUrl =
     socialLinks.length > 0;
 
   return (
-    <footer className="footer" inert={inert}>
+    <footer className="footer">
       <div
         className="footer__glow footer__glow--purple"
         aria-hidden="true"

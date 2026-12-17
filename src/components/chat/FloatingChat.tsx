@@ -219,13 +219,12 @@ function prepareSources(
 }
 
 type FloatingChatProps = {
-  hidden: boolean;
   trigger: HTMLButtonElement | null;
   openChat: MouseEventHandler<HTMLButtonElement>;
   closePanel: () => void;
 };
 
-function FloatingChat({ hidden, trigger, openChat, closePanel }: FloatingChatProps) {
+function FloatingChat({ trigger, openChat, closePanel }: FloatingChatProps) {
   const open = trigger !== null;
 
   const [inputValue, setInputValue] =
@@ -802,7 +801,6 @@ function FloatingChat({ hidden, trigger, openChat, closePanel }: FloatingChatPro
       <button
         type="button"
         className="chat-button"
-        hidden={hidden}
         aria-controls="festival-chat"
         onClick={open ? closeChat : openChat}
         aria-label={

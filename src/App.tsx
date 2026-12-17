@@ -96,7 +96,7 @@ function AppContent() {
     useLocation();
 
   const { settings } = useWebsiteSettings();
-  const [panel, setPanel] = useState<"more" | HTMLButtonElement | null>(null);
+  const [panel, setPanel] = useState<HTMLButtonElement | null>(null);
   const [pageKey, setPageKey] = useState(location.key);
 
   // Dismiss on history navigation as well as link clicks.
@@ -106,7 +106,6 @@ function AppContent() {
   }
 
   const closePanel = useCallback(() => setPanel(null), []);
-  const moreOpen = panel === "more";
   const openChat = settings?.assistantEnabled
     ? (event: MouseEvent<HTMLButtonElement>) => setPanel(event.currentTarget)
     : undefined;
@@ -227,14 +226,10 @@ function AppContent() {
   return (
     <>
       {!isAdminPage && (
-        <Navbar
-          moreOpen={moreOpen}
-          openMore={() => setPanel("more")}
-          closeMore={closePanel}
-        />
+        <Navbar />
       )}
 
-      <main inert={moreOpen}>
+      <main>
         <RouteBoundary key={isAdminPage ? "admin" : location.pathname}>
           <Suspense fallback={<RouteLoading />}>
             <Routes>
@@ -447,13 +442,12 @@ function AppContent() {
       </main>
 
       {!isAdminPage && (
-        <Footer openChat={openChat} inert={moreOpen} />
+        <Footer openChat={openChat} />
       )}
 
       {!isAdminPage && openChat && (
         <FloatingChat
-          hidden={moreOpen}
-          trigger={panel === "more" ? null : panel}
+          trigger={panel}
           openChat={openChat}
           closePanel={closePanel}
         />

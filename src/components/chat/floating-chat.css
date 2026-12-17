@@ -886,10 +886,6 @@
   }
 }
 
-.chat-button[hidden] {
-  display: none;
-}
-
 @media (max-width: 900px) {
   .chat-button {
     width: var(--chat-size);
@@ -903,7 +899,7 @@
     right: max(12px, env(safe-area-inset-right));
     bottom: var(--window-offset);
     max-width: calc(100vw - max(12px, env(safe-area-inset-right)) - max(12px, env(safe-area-inset-left)));
-    max-height: calc(100dvh - var(--window-offset) - env(safe-area-inset-top) - 8px);
+    max-height: calc(100dvh - var(--window-offset) - var(--nav-top) - 8px);
   }
 
   .chat-footer input {

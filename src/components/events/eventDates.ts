@@ -32,3 +32,12 @@ export function formatEventTime(date: string) {
   const instant = Date.parse(date);
   return Number.isFinite(instant) ? time.format(instant) : "Time to be announced";
 }
+
+const weekday = new Intl.DateTimeFormat("en-US", {
+  timeZone: venueTimeZone,
+  weekday: "long",
+});
+
+export function formatEventWeekday(date: string) {
+  return weekday.format(Date.parse(date));
+}

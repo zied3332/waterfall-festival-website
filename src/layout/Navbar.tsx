@@ -1,6 +1,5 @@
 import {
   useEffect,
-  useRef,
   useState,
 } from "react";
 
@@ -9,18 +8,9 @@ import {
   NavLink,
 } from "react-router-dom";
 
-import {
-  CalendarDays,
-  Home,
-  Images,
-  Info,
-  Mail,
-  MapPin,
-  Menu,
-  Sparkles,
-  Ticket,
-  X,
-} from "lucide-react";
+import { Ticket } from "lucide-react";
+import MobileNavigation from "./MobileNavigation";
+import type { Event as FestivalEvent } from "../types/event";
 
 import {
   FaFacebookF,
@@ -44,6 +34,7 @@ type NavigationLink = {
   to: string;
   isVisible: boolean;
   external?: boolean;
+  mobileOnly?: boolean;
 };
 
 type SocialLink = {
@@ -81,22 +72,9 @@ function resolveImageUrl(
   return fallbackUrl;
 }
 
-type NavbarProps = {
-  moreOpen: boolean;
-  openMore: () => void;
-  closeMore: () => void;
-};
-
-export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
-  const trigger = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
-
-  const [
-    ticketsUrl,
-    setTicketsUrl,
-  ] = useState(
-    FALLBACK_TICKETS_URL,
-  );
+export default function Navbar() {
+  const [upcoming, setUpcoming] = useState<FestivalEvent | null>();
+  const [ticketsUrl, setTicketsUrl] = useState(FALLBACK_TICKETS_URL);
 
   const { settings } =
     useWebsiteSettings();
@@ -137,6 +115,12 @@ export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
       isVisible: eventsPageEnabled,
     },
     {
+      label: "Calendar",
+      to: "/calendar",
+      isVisible: true,
+      mobileOnly: true,
+    },
+    {
       label: "Tickets",
       to: ticketsUrl,
       isVisible: ticketsPageEnabled,
@@ -156,6 +140,12 @@ export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
       label: "Venue",
       to: "/venue",
       isVisible: true,
+    },
+    {
+      label: "Birthday Free Entry",
+      to: "/birthday-free-entry",
+      isVisible: true,
+      mobileOnly: true,
     },
     {
       label: "FAQ",
@@ -215,73 +205,49 @@ export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
       ?.trim()
       .toUpperCase() || "EN";
 
-  function dismissMore() {
-    closeMore();
-    trigger.current?.focus({ preventScroll: true });
-  }
-
   useEffect(() => {
-    let isMounted = true;
+    let disposed = false;
+    let timer: number | undefined;
+    let deadline = Infinity;
 
-    async function loadMainEventTicketUrl() {
-      try {
-        const response =
-          await getHomepageEvent();
-
-        if (!isMounted) {
-          return;
-        }
-
-        const mainEventTicketUrl =
-          response.event?.ticketPurchaseUrl?.trim();
-
-        setTicketsUrl(
-          mainEventTicketUrl ||
-            FALLBACK_TICKETS_URL,
-        );
-      } catch (error) {
-        console.error(
-          "Could not load main event ticket URL.",
-          error,
-        );
-
-        if (isMounted) {
-          setTicketsUrl(
-            FALLBACK_TICKETS_URL,
-          );
-        }
+    function checkExpiry() {
+      window.clearTimeout(timer);
+      if (Date.now() >= deadline) {
+        deadline = Infinity;
+        setUpcoming(null);
+        void loadSelection();
+      } else if (Number.isFinite(deadline)) {
+        timer = window.setTimeout(checkExpiry, Math.min(deadline - Date.now(), 2_147_483_647));
       }
     }
 
-    void loadMainEventTicketUrl();
+    async function loadSelection() {
+      try {
+        const result = await getHomepageEvent();
+        if (disposed) return;
+        setTicketsUrl(result.event?.ticketPurchaseUrl?.trim() || FALLBACK_TICKETS_URL);
+        // Refresh at the backend switch or the start, without polling past events.
+        const now = Date.now();
+        const start = Date.parse(result.event?.date ?? "");
+        const change = Date.parse(result.switchAt ?? "");
+        setUpcoming(result.event?.status === "PUBLISHED" && start > now ? result.event : null);
+        deadline = Math.min(start > now ? start : Infinity, change > now ? change : Infinity);
+        checkExpiry();
+      } catch {
+        if (!disposed) setUpcoming(null);
+      }
+    }
 
+    void loadSelection();
+    document.addEventListener("visibilitychange", checkExpiry);
+    window.addEventListener("pageshow", checkExpiry);
     return () => {
-      isMounted = false;
+      disposed = true;
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", checkExpiry);
+      window.removeEventListener("pageshow", checkExpiry);
     };
   }, []);
-
-  useEffect(() => {
-    if (!moreOpen) {
-      return;
-    }
-
-    closeButton.current?.focus({ preventScroll: true });
-    const desktop = window.matchMedia("(min-width: 901px)");
-
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        closeMore();
-        trigger.current?.focus({ preventScroll: true });
-      }
-    }
-
-    window.addEventListener("keydown", handleEscape);
-    desktop.addEventListener("change", closeMore);
-    return () => {
-      window.removeEventListener("keydown", handleEscape);
-      desktop.removeEventListener("change", closeMore);
-    };
-  }, [moreOpen, closeMore]);
 
   return (
     <>
@@ -315,7 +281,7 @@ export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
             {navigationLinks
               .filter(
                 (navigationLink) =>
-                  navigationLink.isVisible,
+                  navigationLink.isVisible && !navigationLink.mobileOnly,
               )
               .map((navigationLink) =>
                 navigationLink.external ? (
@@ -416,199 +382,14 @@ export default function Navbar({ moreOpen, openMore, closeMore }: NavbarProps) {
         </nav>
       </header>
 
-      {/* Mobile more overlay */}
-      {moreOpen && (
-        <button
-          type="button"
-          className="mobile-more__backdrop"
-          tabIndex={-1}
-          onClick={dismissMore}
-          aria-label="Close more navigation"
-        />
-      )}
-
-      {/* Mobile more sheet */}
-      <div
-        className={`mobile-more ${
-          moreOpen
-            ? "mobile-more--open"
-            : ""
-        }`}
-        id="mobile-more"
-        inert={!moreOpen}
-        aria-hidden={!moreOpen}
-      >
-        <div className="mobile-more__header">
-          <div>
-            <span className="mobile-more__eyebrow">
-              Explore
-            </span>
-
-            <strong>
-              More festival pages
-            </strong>
-          </div>
-
-          <button
-            type="button"
-            className="mobile-more__close"
-            ref={closeButton}
-            onClick={dismissMore}
-            aria-label="Close more navigation"
-          >
-            <X
-              size={20}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-
-        <div className="mobile-more__grid">
-          {experiencePageEnabled && (
-            <NavLink
-              to="/experience"
-              onClick={closeMore}
-              className="mobile-more__link"
-            >
-              <Sparkles
-                size={21}
-                aria-hidden="true"
-              />
-
-              <span>Experience</span>
-            </NavLink>
-          )}
-
-          {galleryPageEnabled && (
-            <NavLink
-              to="/gallery"
-              onClick={closeMore}
-              className="mobile-more__link"
-            >
-              <Images
-                size={21}
-                aria-hidden="true"
-              />
-
-              <span>Gallery</span>
-            </NavLink>
-          )}
-
-          <NavLink
-            to="/venue"
-            onClick={closeMore}
-            className="mobile-more__link"
-          >
-            <MapPin
-              size={21}
-              aria-hidden="true"
-            />
-
-            <span>Venue</span>
-          </NavLink>
-
-          {faqPageEnabled && (
-            <NavLink
-              to="/faq"
-              onClick={closeMore}
-              className="mobile-more__link"
-            >
-              <Info
-                size={21}
-                aria-hidden="true"
-              />
-
-              <span>FAQ</span>
-            </NavLink>
-          )}
-        </div>
-      </div>
-
-      {/* Mobile bottom navigation */}
-      <nav
-        className="mobile-bottom-nav"
-        aria-label="Mobile navigation"
-      >
-        <NavLink
-          to="/"
-          end
-          onClick={closeMore}
-          className="mobile-bottom-nav__item"
-        >
-          <Home
-            size={20}
-            aria-hidden="true"
-          />
-
-          <span>Home</span>
-        </NavLink>
-
-        {eventsPageEnabled && (
-          <NavLink
-            to="/events"
-            onClick={closeMore}
-            className="mobile-bottom-nav__item"
-          >
-            <CalendarDays
-              size={20}
-              aria-hidden="true"
-            />
-
-            <span>Events</span>
-          </NavLink>
-        )}
-
-        {ticketsPageEnabled && (
-          <a
-            href={ticketsUrl}
-            onClick={closeMore}
-            className="mobile-bottom-nav__item mobile-bottom-nav__item--tickets"
-          >
-            <span className="mobile-bottom-nav__ticket-icon">
-              <Ticket
-                size={21}
-                aria-hidden="true"
-              />
-            </span>
-
-            <span>Tickets</span>
-          </a>
-        )}
-
-        <NavLink
-          to="/contact"
-          onClick={closeMore}
-          className="mobile-bottom-nav__item"
-        >
-          <Mail
-            size={20}
-            aria-hidden="true"
-          />
-
-          <span>Contact</span>
-        </NavLink>
-
-        <button
-          type="button"
-          className={`mobile-bottom-nav__item mobile-bottom-nav__more ${
-            moreOpen
-              ? "mobile-bottom-nav__more--active"
-              : ""
-          }`}
-          ref={trigger}
-          onClick={moreOpen ? dismissMore : openMore}
-          aria-controls="mobile-more"
-          aria-label={moreOpen ? "Close more pages" : "Open more pages"}
-          aria-expanded={moreOpen}
-        >
-          <Menu
-            size={20}
-            aria-hidden="true"
-          />
-
-          <span>More</span>
-        </button>
-      </nav>
+      <MobileNavigation
+        links={navigationLinks.filter(link => link.isVisible).map(link => ({
+          label: link.label, to: link.external ? "/tickets" : link.to,
+        }))}
+        upcoming={upcoming}
+        ticketsEnabled={ticketsPageEnabled}
+        eventsEnabled={eventsPageEnabled}
+      />
     </>
   );
 }

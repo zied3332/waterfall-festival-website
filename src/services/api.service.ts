@@ -220,7 +220,13 @@ export const api = {
         const switchAt = "switchAt" in data && typeof data.switchAt === "string"
           ? Date.parse(data.switchAt)
           : Infinity;
-        mainEvent = { data, expires: Math.min(Date.now() + 3000, switchAt) };
+        // A ticket bar refresh at kickoff must not reuse the pre-start selection.
+        const now = Date.now();
+        const event = data.event;
+        const start = event && typeof event === "object" && "date" in event && typeof event.date === "string"
+          ? Date.parse(event.date)
+          : Infinity;
+        mainEvent = { data, expires: Math.min(now + 3000, switchAt, start > now ? start : Infinity) };
       }
       return data;
     }).finally(() => pending.delete(endpoint));
