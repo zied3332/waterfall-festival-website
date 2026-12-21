@@ -275,12 +275,12 @@
   .mobile-nav, .ticket-bar {
     width: 100%;
     z-index: 100;
-    background: #080810;
     color: #fff;
     padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
   }
 
   .mobile-nav {
+    background: #080810;
     position: sticky;
     top: 0;
     display: grid;
@@ -351,8 +351,10 @@
     padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid #a78bfa55;
-    background: linear-gradient(110deg, #1b1030, #090911 70%);
-    box-shadow: 0 -6px 24px #0003;
+    /* Keep the date legible over white while letting more media show behind the CTA. */
+    background: linear-gradient(90deg, rgb(8 8 16 / 76%) 50%, rgb(8 8 16 / 52%));
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 
   .ticket-bar__date {
@@ -382,7 +384,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    line-height: 1;
     min-height: 46px;
     min-width: clamp(120px, 39vw, 200px);
     border-radius: 999px;

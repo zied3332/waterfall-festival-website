@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Ticket } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Event as FestivalEvent } from "../types/event";
 import { formatEventDate, formatEventWeekday } from "../components/events/eventDates";
 
@@ -45,7 +45,7 @@ function TicketBar({ upcoming, ticketsEnabled, eventsEnabled }: Omit<Props, "lin
       </div>
       {purchase ? (
         <a className="ticket-bar__action" href={purchase}>
-          <Ticket size={18} aria-hidden="true" /> Tickets
+          Tickets
         </a>
       ) : (
         <Link className="ticket-bar__action" to={fallback}>
