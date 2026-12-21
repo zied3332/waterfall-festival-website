@@ -1,6 +1,8 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -9,6 +11,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+import { groupUpcomingEvents, type EventMonth } from "../components/events/eventMonths";
 import EventListingCard from "../components/events/EventListingCard";
 import EventDetailsModal from "../components/events/EventDetailsModal";
 
@@ -21,9 +24,11 @@ import "./style/events.css";
 const EVENT_SKELETON_COUNT = 3;
 
 function Events() {
-  const [events, setEvents] = useState<Event[]>(
-    [],
-  );
+  const [months, setMonths] = useState<EventMonth[]>([]);
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+  const filters = useRef<HTMLDivElement>(null);
+  const visibleMonths = selectedMonth ? months.filter(month => month.title === selectedMonth) : months;
+  const count = visibleMonths.reduce((total, month) => total + month.events.length, 0);
 
   const [selectedEvent, setSelectedEvent] =
     useState<Event | null>(null);
@@ -37,15 +42,9 @@ function Events() {
   const loadEvents = useCallback(() => {
     return getPublicEvents()
       .then((data) => {
-        const now = Date.now();
-        const upcoming = data
-          .filter(
-            (event) =>
-              event.status === "PUBLISHED" && Date.parse(event.date) >= now,
-          )
-          .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-
-        setEvents(upcoming);
+        const groups = groupUpcomingEvents(data);
+        setMonths(groups);
+        setSelectedMonth(current => groups.some(month => month.title === current) ? current : null);
       })
       .catch(() => setError("Could not load events."))
       .finally(() => setIsLoading(false));
@@ -54,6 +53,25 @@ function Events() {
   useEffect(() => {
     void loadEvents();
   }, [loadEvents]);
+
+  useLayoutEffect(() => {
+    const row = filters.current;
+    if (!row) return;
+
+    const revealSelected = () => {
+      const active = row.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (!active) return;
+      const left = active.offsetLeft;
+      const right = left + active.offsetWidth;
+      if (left < row.scrollLeft) row.scrollTo({ left });
+      else if (right > row.scrollLeft + row.clientWidth) row.scrollTo({ left: right - row.clientWidth });
+    };
+
+    revealSelected();
+    const observer = new ResizeObserver(revealSelected);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [selectedMonth, months, isLoading]);
 
   function handleOpenEvent(
     event: Event,
@@ -88,7 +106,7 @@ function Events() {
 
         <section className="events-content">
           <div className="events-container">
-            {(isLoading || (!error && events.length > 0)) && (
+            {(isLoading || (!error && months.length > 0)) && (
               <div className="events-section-header">
                 <div>
                   <p className="events-section-label">
@@ -100,7 +118,7 @@ function Events() {
                   </h2>
                 </div>
 
-                <div className="events-count">
+                <div className="events-count" role="status" aria-atomic="true">
                   <CalendarDays
                     size={18}
                     aria-hidden="true"
@@ -109,15 +127,34 @@ function Events() {
                   <span>
                     {isLoading
                       ? "Loading events"
-                      : `${events.length} ${events.length === 1 ? "event" : "events"} available`}
+                      : `${count} ${count === 1 ? "event" : "events"} available`}
                   </span>
                 </div>
               </div>
             )}
 
+            {!isLoading && !error && months.length > 0 && (
+              <div className="events-month-filters" role="group" aria-label="Filter events by month" ref={filters}>
+                <button type="button" aria-pressed={selectedMonth === null} onClick={() => setSelectedMonth(null)}>
+                  All
+                </button>
+                {months.map(month => (
+                  <button
+                    key={month.title}
+                    type="button"
+                    aria-label={month.title}
+                    aria-pressed={selectedMonth === month.title}
+                    onClick={() => setSelectedMonth(month.title)}
+                  >
+                    {month.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {isLoading && (
               <div
-                className="events-grid"
+                className="events-grid events-grid--loading"
                 aria-label="Loading events"
               >
                 {Array.from({
@@ -175,7 +212,7 @@ function Events() {
 
             {!isLoading &&
               !error &&
-              events.length === 0 && (
+              months.length === 0 && (
                 <div className="events-page-message">
                   <span
                     className="events-message-icon"
@@ -198,20 +235,21 @@ function Events() {
                 </div>
               )}
 
-            {!isLoading &&
-              !error &&
-              events.length > 0 && (
+            {!isLoading && !error && visibleMonths.map((month, groupIndex) => (
+              <section key={month.title} className="events-month">
+                <h3 className="events-month__title">{month.title}</h3>
                 <div className="events-grid">
-                  {events.map((event, index) => (
+                  {month.events.map((event, index) => (
                     <EventListingCard
                       key={event.id}
                       event={event}
-                      lazy={index > 0}
+                      lazy={groupIndex !== 0 || index !== 0}
                       onOpen={handleOpenEvent}
                     />
                   ))}
                 </div>
-              )}
+              </section>
+            ))}
           </div>
         </section>
       </div>

@@ -1,4 +1,4 @@
-const venueTimeZone = "Asia/Bangkok";
+export const venueTimeZone = "Asia/Bangkok";
 
 const shortDate = new Intl.DateTimeFormat("en-US", {
   timeZone: venueTimeZone,

@@ -78,6 +78,76 @@
    Events grid
 ========================= */
 
+.events-month-filters {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-bottom: 26px;
+}
+
+.events-month-filters::-webkit-scrollbar { display: none; }
+
+.events-month-filters button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 19px;
+  border: 1px solid #dedbe7;
+  border-radius: 999px;
+  background: white;
+  color: #423957;
+  font-size: .86rem;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.events-month-filters button:hover { border-color: #8b5cf6; }
+
+.events-month-filters button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  border-color: transparent;
+  color: #fff;
+}
+
+.events-month-filters button:focus-visible {
+  outline: 2px solid #4c1d95;
+  outline-offset: -4px;
+}
+
+.events-month-filters button[aria-pressed="true"]:focus-visible { outline-color: white; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .events-month-filters { scroll-behavior: smooth; }
+}
+
+.events-month + .events-month { margin-top: clamp(36px, 5vw, 58px); }
+
+.events-month__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 16px;
+  color: #32234e;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 24px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.events-month__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dcd6e7;
+}
+
+/* Reserve the filter row and first heading while the posters load. */
+.events-grid--loading { padding-top: 110px; }
+
 .events-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
