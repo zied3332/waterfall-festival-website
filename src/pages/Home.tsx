@@ -8,8 +8,6 @@ import {
 import {
   ArrowDown,
   CalendarDays,
-  Ticket,
-  ArrowUpRight,
 } from "lucide-react";
 
 import {
@@ -201,19 +199,7 @@ function Home() {
                 rel="noopener noreferrer"
                 aria-label={`Buy tickets for ${festivalName}`}
               >
-                <Ticket
-                  size={17}
-                  aria-hidden="true"
-                />
-
-                <span>
-                  Buy Tickets
-                </span>
-
-                <ArrowUpRight
-                  size={15}
-                  aria-hidden="true"
-                />
+                Buy Tickets
               </a>
 
               {nextSectionId && (
@@ -265,19 +251,7 @@ function Home() {
               rel="noopener noreferrer"
               aria-label={`Buy tickets for ${festivalName}`}
             >
-              <Ticket
-                size={18}
-                aria-hidden="true"
-              />
-
-              <span>
-                Buy Tickets
-              </span>
-
-              <ArrowUpRight
-                size={17}
-                aria-hidden="true"
-              />
+              Buy Tickets
             </a>
 
             {eventsEnabled && (

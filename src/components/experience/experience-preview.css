@@ -108,10 +108,6 @@
 .experience-preview__eyebrow {
   width: fit-content;
 
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
   padding: 8px 12px;
 
   border: 1px solid
@@ -151,18 +147,6 @@
   display: block;
 
   margin-top: 4px;
-
-  background:
-    linear-gradient(
-      100deg,
-      #a78bfa 8%,
-      #22d3ee 90%
-    );
-
-  background-clip: text;
-  -webkit-background-clip: text;
-
-  color: transparent;
 }
 
 .experience-preview__header-side {
@@ -552,21 +536,6 @@
 
   background:
     rgba(255, 255, 255, 0.03);
-}
-
-.experience-preview__state-icon {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 13px;
-
-  background:
-    rgba(124, 58, 237, 0.14);
-  color: #c4b5fd;
 }
 
 .experience-preview__state h3 {

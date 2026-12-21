@@ -192,16 +192,20 @@
    BUY TICKETS — PRIMARY CTA
    ============================================================ */
 
+/* The shared header retains its ticket icon on other routes. */
+body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
+  display: none;
+}
+
 .home-reels-opening__tickets {
   position: relative;
   isolation: isolate;
 
-  min-height: 42px;
+  min-height: 44px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
 
   padding: 0 20px;
 
@@ -258,19 +262,6 @@
 
 .home-reels-opening__tickets:active {
   transform: translateY(0);
-}
-
-.home-reels-opening__tickets svg {
-  flex-shrink: 0;
-}
-
-.home-reels-opening__tickets svg:last-child {
-  opacity: 0.85;
-  transition: transform 180ms ease;
-}
-
-.home-reels-opening__tickets:hover svg:last-child {
-  transform: translate(2px, -2px);
 }
 
 .home-reels-opening__tickets:focus-visible {
@@ -432,10 +423,6 @@
   font-style: italic;
 }
 
-.home-simple-opening__content > p span {
-  color: #d8b4fe;
-}
-
 /* ============================================================
    FALLBACK — BUY TICKETS
    ============================================================ */
@@ -446,7 +433,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
   margin-top: 30px;
   padding: 0 28px;
@@ -547,7 +533,6 @@
   }
 
   .home-reels-opening__tickets {
-    min-height: 40px;
     padding: 0 16px;
     font-size: 0.62rem;
   }
@@ -629,9 +614,6 @@
   .home-reels-opening__tickets {
     flex: 1 1 0;
     min-width: 0;
-    min-height: 44px;
-
-    gap: 7px;
     padding: 0 12px;
 
     border-radius: 10px;
@@ -652,7 +634,6 @@
     letter-spacing: 0.035em;
   }
 
-  .home-reels-opening__tickets svg,
   .home-reels-opening__scroll svg {
     width: 14px;
     height: 14px;
@@ -745,8 +726,6 @@
   }
 
   .home-reels-opening__tickets {
-    min-height: 42px;
-    gap: 5px;
     padding: 0 9px;
     font-size: 0.57rem;
   }
@@ -758,7 +737,6 @@
     font-size: 0.53rem;
   }
 
-  .home-reels-opening__tickets svg,
   .home-reels-opening__scroll svg {
     width: 13px;
     height: 13px;
@@ -801,7 +779,6 @@
     font-size: 0.49rem;
   }
 
-  .home-reels-opening__tickets svg,
   .home-reels-opening__scroll svg {
     width: 12px;
     height: 12px;
@@ -829,7 +806,6 @@
     font-size: 0.6rem;
   }
 
-  .home-reels-opening__tickets,
   .home-reels-opening__scroll {
     min-height: 38px;
   }
@@ -854,7 +830,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-reels-opening__tickets,
-  .home-reels-opening__tickets svg,
   .home-reels-opening__scroll,
   .home-simple-opening__button,
   .home-simple-opening__events-link {

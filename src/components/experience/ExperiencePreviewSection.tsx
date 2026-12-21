@@ -13,8 +13,6 @@ import {
   Martini,
   Music2,
   RotateCcw,
-  Sparkles,
-  Star,
   Trees,
   Waves,
   type LucideIcon,
@@ -48,7 +46,7 @@ type PreviewExperience = {
   title: string;
   description: string;
   image: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   className: ExperienceCardClass;
 };
 
@@ -142,7 +140,6 @@ const DEFAULT_EXPERIENCES: PreviewExperience[] = [
     description:
       "Premium areas, exclusive bars, comfortable spaces, and priority access.",
     image: gallery1,
-    icon: Star,
     className:
       "experience-preview-card--standard",
   },
@@ -171,9 +168,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   drinks: Martini,
   martini: Martini,
 
-  vip: Star,
-  star: Star,
-  premium: Star,
 };
 
 function normalizeIconName(
@@ -187,16 +181,8 @@ function normalizeIconName(
 
 function getHighlightIcon(
   iconName?: string | null,
-): LucideIcon {
-  if (!iconName) {
-    return Sparkles;
-  }
-
-  return (
-    ICON_MAP[
-      normalizeIconName(iconName)
-    ] ?? Sparkles
-  );
+): LucideIcon | undefined {
+  return iconName ? ICON_MAP[normalizeIconName(iconName)] : undefined;
 }
 
 function getErrorMessage(
@@ -422,9 +408,7 @@ function ExperiencePreviewSection() {
         <header className="experience-preview__header">
           <div className="experience-preview__header-content">
             <div className="experience-preview__eyebrow">
-              <Sparkles size={14} />
-
-              <span>{eyebrow}</span>
+              {eyebrow}
             </div>
 
             <h2
@@ -482,13 +466,6 @@ function ExperiencePreviewSection() {
             className="experience-preview__state experience-preview__state--error"
             role="alert"
           >
-            <span className="experience-preview__state-icon">
-              <Sparkles
-                size={23}
-                aria-hidden="true"
-              />
-            </span>
-
             <div>
               <h3>
                 We couldn’t load the experience
@@ -541,12 +518,11 @@ function ExperiencePreviewSection() {
                       {item.number}
                     </span>
 
-                    <span className="experience-preview-card__icon">
-                      <Icon
-                        size={18}
-                        aria-hidden="true"
-                      />
-                    </span>
+                    {Icon && (
+                      <span className="experience-preview-card__icon">
+                        <Icon size={18} aria-hidden="true" />
+                      </span>
+                    )}
                   </div>
 
                   <div className="experience-preview-card__content">

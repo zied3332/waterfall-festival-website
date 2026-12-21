@@ -119,17 +119,9 @@ function FAQPreviewSection() {
               id="faq-preview-title"
               className="faq-preview__title"
             >
-              Questions before
-              <span> festival night?</span>
+              Questions before festival night?
             </h2>
           </div>
-
-          <span
-            className="faq-preview__header-icon"
-            aria-hidden="true"
-          >
-            <CircleHelp size={28} />
-          </span>
         </header>
 
         {isLoading && (

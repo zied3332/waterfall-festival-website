@@ -1,13 +1,10 @@
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   Clock3,
   Crown,
   MapPin,
   Ship,
-  Sparkles,
-  Ticket,
   Users,
 } from "lucide-react";
 
@@ -30,7 +27,7 @@ type PackageType =
   | "boat";
 
 type PackageFeature = {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   text: string;
 };
 
@@ -75,42 +72,18 @@ const packages: ExperiencePackage[] = [
 
     features: [
       {
-        icon: (
-          <Crown
-            size={16}
-            aria-hidden="true"
-          />
-        ),
         text:
           "VIP Zone with panoramic views",
       },
       {
-        icon: (
-          <Sparkles
-            size={16}
-            aria-hidden="true"
-          />
-        ),
         text:
           "2 Signature Cocktails included",
       },
       {
-        icon: (
-          <Check
-            size={16}
-            aria-hidden="true"
-          />
-        ),
         text:
           "Exclusive VIP amenities",
       },
       {
-        icon: (
-          <Ticket
-            size={16}
-            aria-hidden="true"
-          />
-        ),
         text:
           "Waterfall Party merchandise",
       },
@@ -167,12 +140,6 @@ const packages: ExperiencePackage[] = [
           "Koh Samui ↔ Koh Phangan",
       },
       {
-        icon: (
-          <Crown
-            size={16}
-            aria-hidden="true"
-          />
-        ),
         text:
           "VIP festival ticket included",
       },
@@ -322,11 +289,6 @@ function PremiumExperiencesSection() {
           <div className="premium-slider__eyebrow">
             <span />
 
-            <Sparkles
-              size={13}
-              aria-hidden="true"
-            />
-
             Premium Experiences
 
             <span />
@@ -467,12 +429,6 @@ function PremiumExperiencesSection() {
               {currentPackage.id ===
               "vip" ? (
                 <div className="premium-offer__art premium-offer__art--vip">
-                  <Crown
-                    size={74}
-                    strokeWidth={1}
-                    aria-hidden="true"
-                  />
-
                   <span>
                     VIP
                   </span>
@@ -590,11 +546,7 @@ function PremiumExperiencesSection() {
                       className="premium-offer__feature"
                       key={`${currentPackage.id}-${index}`}
                     >
-                      <span>
-                        {
-                          feature.icon
-                        }
-                      </span>
+                      {feature.icon && <span>{feature.icon}</span>}
 
                       {
                         feature.text
@@ -612,29 +564,7 @@ function PremiumExperiencesSection() {
                 rel="noopener noreferrer"
                 className="premium-offer__cta"
               >
-                {currentPackage.id ===
-                "vip" ? (
-                  <Crown
-                    size={17}
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Ship
-                    size={17}
-                    aria-hidden="true"
-                  />
-                )}
-
-                <span>
-                  {
-                    currentPackage.buttonLabel
-                  }
-                </span>
-
-                <ArrowRight
-                  size={17}
-                  aria-hidden="true"
-                />
+                {currentPackage.buttonLabel}
               </a>
 
               <div className="premium-offer__note">

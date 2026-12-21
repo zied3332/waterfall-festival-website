@@ -57,7 +57,7 @@
 
   margin-bottom: 10px;
 
-  color: #bd73ff;
+  color: #c4b5fd;
 
   font-size: 10px;
   font-weight: 800;
@@ -103,8 +103,6 @@
 
 .premium-slider__header h2 strong {
   display: block;
-
-  color: #b64bff;
 
   font: inherit;
 }
@@ -582,41 +580,8 @@
 
 /* VIP */
 
-.premium-offer__art--vip {
-  flex-direction: column;
-
-  color:
-    rgba(
-      255,
-      255,
-      255,
-      0.82
-    );
-}
-
-.premium-offer__art--vip svg {
-  filter:
-    drop-shadow(
-      0 12px 30px
-      rgba(
-        182,
-        75,
-        255,
-        0.3
-      )
-    );
-}
-
 .premium-offer__art--vip span {
-  margin-top: 5px;
-
-  color:
-    rgba(
-      255,
-      255,
-      255,
-      0.08
-    );
+  color: rgba(255, 255, 255, 0.82);
 
   font-size: 70px;
   font-weight: 950;
@@ -715,7 +680,7 @@
 }
 
 .premium-offer__visual-copy span {
-  color: #d4a0ff;
+  color: #c4b5fd;
 
   font-size: 9px;
   font-weight: 800;
@@ -723,11 +688,6 @@
   letter-spacing: 0.15em;
 
   text-transform: uppercase;
-}
-
-.premium-offer--boat
-.premium-offer__visual-copy span {
-  color: #55ddff;
 }
 
 .premium-offer__visual-copy strong {
@@ -792,7 +752,7 @@
 
   margin-bottom: 5px;
 
-  color: #bb6cff;
+  color: #c4b5fd;
 
   font-size: 9px;
   font-weight: 800;
@@ -800,11 +760,6 @@
   letter-spacing: 0.14em;
 
   text-transform: uppercase;
-}
-
-.premium-offer--boat
-.premium-offer__title-area > span {
-  color: #4cddff;
 }
 
 .premium-offer__title-area h3 {
@@ -1009,8 +964,6 @@
   align-items: center;
   justify-content: center;
 
-  gap: 8px;
-
   margin-top: 21px;
 
   padding:
@@ -1075,10 +1028,6 @@
 
   filter:
     brightness(1.08);
-}
-
-.premium-offer__cta svg:last-child {
-  margin-left: 2px;
 }
 
 
@@ -1311,11 +1260,6 @@
 
   .premium-offer__swipe {
     display: flex;
-  }
-
-  .premium-offer__art--vip svg {
-    width: 53px;
-    height: 53px;
   }
 
   .premium-offer__art--vip span {

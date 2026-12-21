@@ -97,11 +97,6 @@
 ========================= */
 
 .faq-preview__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-
   margin-bottom: 38px;
 }
 
@@ -130,31 +125,6 @@
   font-weight: 950;
   line-height: 1.02;
   letter-spacing: -0.05em;
-}
-
-.faq-preview__title span {
-  color: #a78bfa;
-}
-
-.faq-preview__header-icon {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 auto;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid
-    rgba(167, 139, 250, 0.22);
-  border-radius: 17px;
-
-  background:
-    rgba(124, 58, 237, 0.12);
-  color: #c4b5fd;
-
-  box-shadow:
-    0 16px 38px
-    rgba(124, 58, 237, 0.15);
 }
 
 /* =========================
@@ -627,10 +597,6 @@
       62px;
   }
 
-  .faq-preview__header {
-    align-items: flex-start;
-  }
-
   .faq-preview__title {
     font-size: clamp(
       2.35rem,
@@ -639,10 +605,6 @@
     );
   }
 
-  .faq-preview__header-icon {
-    width: 50px;
-    height: 50px;
-  }
 }
 
 /* =========================
@@ -659,10 +621,6 @@
 
   .faq-preview__header {
     margin-bottom: 30px;
-  }
-
-  .faq-preview__header-icon {
-    display: none;
   }
 
   .faq-preview__title {
