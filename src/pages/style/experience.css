@@ -600,7 +600,7 @@
   border: 1px solid #7c3aed;
   border-radius: 10px;
 
-  background: #7c3aed;
+  background: var(--public-action);
   color: #ffffff;
 
   font-size: 0.79rem;
@@ -615,9 +615,9 @@
 }
 
 .experience-cta__button:hover {
-  border-color: #6d28d9;
+  border-color: var(--public-action-hover);
 
-  background: #6d28d9;
+  background: var(--public-action-hover);
 
   box-shadow:
     0 9px 22px

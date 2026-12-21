@@ -294,12 +294,7 @@
 
   border-radius: 15px;
 
-  background:
-    linear-gradient(
-      110deg,
-      #7b27f4,
-      #a23af3
-    );
+  background: var(--public-action);
 
   color: #fff;
 
@@ -321,15 +316,14 @@
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
-    filter 180ms ease;
+    background-color 180ms ease;
 }
 
 .birthday-main-cta:hover {
   transform:
     translateY(-2px);
 
-  filter:
-    brightness(1.08);
+  background: var(--public-action-hover);
 
   box-shadow:
     0 18px 48px

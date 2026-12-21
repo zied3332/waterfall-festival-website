@@ -505,12 +505,7 @@
   border: 1px solid
     rgba(216, 180, 254, 0.28);
 
-  background:
-    linear-gradient(
-      135deg,
-      #b326c7,
-      #5634d9
-    );
+  background: var(--public-action);
 
   box-shadow:
     0 12px 28px

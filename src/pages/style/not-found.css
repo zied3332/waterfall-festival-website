@@ -20,11 +20,11 @@
 }
 
 .not-found__actions a:first-child {
-  background: #6d28d9;
+  background: var(--public-action);
 }
 
 .not-found__actions a:hover {
-  background: #5b21b6;
+  background: var(--public-action-hover);
 }
 
 .not-found__actions a:focus-visible {

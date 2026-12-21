@@ -107,22 +107,6 @@
   font: inherit;
 }
 
-.premium-slider__header p {
-  margin:
-    13px 0
-    0;
-
-  color:
-    rgba(
-      255,
-      255,
-      255,
-      0.5
-    );
-
-  font-size: 13px;
-}
-
 
 /* =========================================================
    TABS
@@ -206,12 +190,7 @@
 }
 
 .premium-slider__tab--active {
-  background:
-    linear-gradient(
-      135deg,
-      #7027dc,
-      #b72cda
-    );
+  background: var(--public-action);
 
   color: #fff;
 
@@ -971,12 +950,7 @@
 
   border-radius: 12px;
 
-  background:
-    linear-gradient(
-      120deg,
-      #7128e1,
-      #b82cda
-    );
+  background: var(--public-action);
 
   color: #fff;
 
@@ -1000,7 +974,7 @@
 
   transition:
     transform 180ms ease,
-    filter 180ms ease;
+    background-color 180ms ease;
 }
 
 .premium-offer--boat
@@ -1026,8 +1000,7 @@
   transform:
     translateY(-2px);
 
-  filter:
-    brightness(1.08);
+  background: var(--public-action-hover);
 }
 
 
@@ -1205,10 +1178,6 @@
         10vw,
         2.9rem
       );
-  }
-
-  .premium-slider__header p {
-    font-size: 11px;
   }
 
   .premium-slider__tabs {

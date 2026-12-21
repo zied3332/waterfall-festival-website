@@ -15,12 +15,7 @@
     rgba(255, 255, 255, 0.16);
   border-radius: 19px;
 
-  background:
-    linear-gradient(
-      145deg,
-      #7c3aed,
-      #5b21b6
-    );
+  background: var(--public-action);
 
   color: #ffffff;
 
@@ -742,12 +737,7 @@
   border: none;
   border-radius: 15px;
 
-  background:
-    linear-gradient(
-      145deg,
-      #7c3aed,
-      #5b21b6
-    );
+  background: var(--public-action);
 
   color: #ffffff;
 

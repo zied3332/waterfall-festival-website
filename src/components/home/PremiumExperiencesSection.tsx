@@ -303,10 +303,6 @@ function PremiumExperiencesSection() {
             </strong>
           </h2>
 
-          <p>
-            Choose how you want to
-            experience Waterfall.
-          </p>
         </header>
 
         {/* =========================

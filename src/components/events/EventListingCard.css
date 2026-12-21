@@ -72,7 +72,7 @@
   justify-content: center;
   min-height: 46px;
   border-radius: 11px;
-  background: #15151f;
+  background: var(--public-action);
   color: white;
   font-weight: 750;
   cursor: pointer;
@@ -94,7 +94,7 @@
 
 .event-listing:hover button,
 .event-listing button:focus-visible {
-  background: #6d28d9;
+  background: var(--public-action-hover);
 }
 
 .event-listing button:focus-visible {

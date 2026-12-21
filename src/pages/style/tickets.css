@@ -287,9 +287,9 @@
 }
 
 .tickets-category--active {
-  border-color: #6d28d9;
+  border-color: var(--public-action);
 
-  background: #6d28d9;
+  background: var(--public-action);
   color: #ffffff;
 
   box-shadow:
@@ -297,9 +297,9 @@
 }
 
 .tickets-category--active:hover {
-  border-color: #5b21b6;
+  border-color: var(--public-action-hover);
 
-  background: #5b21b6;
+  background: var(--public-action-hover);
   color: #ffffff;
 }
 
@@ -693,10 +693,10 @@
   margin-top: 18px;
   padding: 0 18px;
 
-  border: 1px solid #191921;
+  border: 1px solid var(--public-action);
   border-radius: 10px;
 
-  background: #191921;
+  background: var(--public-action);
   color: #ffffff;
 
   cursor: pointer;
@@ -721,9 +721,9 @@
 }
 
 .ticket-card__button:hover:not(:disabled) {
-  border-color: #2d1d3d;
+  border-color: var(--public-action-hover);
 
-  background: #251731;
+  background: var(--public-action-hover);
 
   box-shadow:
     0 9px 22px rgba(31, 20, 45, 0.16);

@@ -57,10 +57,6 @@ function Home() {
     settings?.festivalName?.trim() ||
     "Waterfall Festival";
 
-  const tagline =
-    settings?.tagline?.trim() ||
-    "Thailand's Tropical Music Experience";
-
   const eventsEnabled =
     settings?.eventsPageEnabled ?? true;
 
@@ -173,19 +169,7 @@ function Home() {
               ================================================== */}
 
           <div className="home-reels-opening__identity">
-            <div className="home-reels-opening__identity-copy">
-              <span className="home-reels-opening__tagline">
-                {tagline}
-              </span>
-
-              <h1 className="home-reels-opening__title">
-                {festivalName}
-              </h1>
-
-              <p className="home-reels-opening__location">
-                Koh Phangan, Thailand
-              </p>
-            </div>
+            <h1 className="home-reels-opening__title">{festivalName}</h1>
 
             {/* ================================================
                 BUY TICKETS + DISCOVER MORE
@@ -228,21 +212,9 @@ function Home() {
 
         <section className="home-simple-opening">
           <div className="home-simple-opening__content">
-            <span className="home-simple-opening__eyebrow">
-              {tagline}
-            </span>
-
             <h1>
               {festivalName}
             </h1>
-
-            <p>
-              More Than a Festival
-
-              <span>
-                A Once in a Lifetime Memory
-              </span>
-            </p>
 
             <a
               href={ticketsUrl}

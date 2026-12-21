@@ -1006,7 +1006,7 @@
 .public-calendar__primary-link {
   border: 1px solid #7c3aed;
 
-  background: #7c3aed;
+  background: var(--public-action);
   color: #ffffff;
 
   box-shadow:
@@ -1207,7 +1207,7 @@
 .public-calendar__modal-primary {
   border: 1px solid #7c3aed;
 
-  background: #7c3aed;
+  background: var(--public-action);
   color: #ffffff;
 
   text-decoration: none;

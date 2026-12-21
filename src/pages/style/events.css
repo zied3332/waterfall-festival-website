@@ -107,7 +107,7 @@
 .events-month-filters button:hover { border-color: #8b5cf6; }
 
 .events-month-filters button[aria-pressed="true"] {
-  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  background: var(--public-action);
   border-color: transparent;
   color: #fff;
 }

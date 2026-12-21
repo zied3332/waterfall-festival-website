@@ -71,7 +71,6 @@ function GalleryPreviewSection() {
           <header className="gallery-preview-header">
             <p className="gallery-preview-label">FESTIVAL GALLERY</p>
             <h2 id="gallery-preview-title" className="gallery-preview-title">Experience the Atmosphere</h2>
-            <p className="gallery-preview-description">Unforgettable nights. Incredible music. Real moments.</p>
           </header>
 
           {isLoading && (

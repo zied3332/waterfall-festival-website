@@ -68,16 +68,6 @@
   letter-spacing: -0.04em;
 }
 
-.events-section__description {
-  max-width: 520px;
-  margin: 13px 0 0;
-
-  color: rgba(255, 255, 255, 0.64);
-
-  font-size: 0.92rem;
-  line-height: 1.7;
-}
-
 .events-section__view-all {
   display: none;
 }

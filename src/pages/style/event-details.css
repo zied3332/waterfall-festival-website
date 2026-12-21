@@ -222,7 +222,7 @@
 }
 
 .event-details-primary-button {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  background: var(--public-action);
   color: #ffffff;
   box-shadow: 0 18px 50px rgba(124, 58, 237, 0.3);
 }
@@ -809,8 +809,8 @@
   gap: 10px;
   padding: 0 25px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #5b21b6;
+  background: var(--public-action);
+  color: #fff;
   font-size: 14px;
   font-weight: 950;
   box-shadow: 0 18px 45px rgba(24, 7, 50, 0.25);

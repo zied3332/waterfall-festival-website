@@ -96,11 +96,6 @@ function UpcomingEventsSection() {
                 Upcoming Events
               </h2>
 
-              <p className="events-section__description">
-                Discover the next Waterfall
-                Festival experiences in Koh
-                Phangan.
-              </p>
             </div>
 
             {!isLoading &&

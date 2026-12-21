@@ -166,9 +166,9 @@
 }
 
 .faq-category-button--active {
-  border-color: #6d28d9;
+  border-color: var(--public-action);
 
-  background: #6d28d9;
+  background: var(--public-action);
   color: #ffffff;
 
   box-shadow:
@@ -176,9 +176,9 @@
 }
 
 .faq-category-button--active:hover {
-  border-color: #5b21b6;
+  border-color: var(--public-action-hover);
 
-  background: #5b21b6;
+  background: var(--public-action-hover);
   color: #ffffff;
 }
 
@@ -542,7 +542,7 @@
   border: 1px solid #17171f;
   border-radius: 11px;
 
-  background: #17171f;
+  background: var(--public-action);
   color: #ffffff;
 
   font-size: 0.9rem;
@@ -559,7 +559,7 @@
 .faq-contact-button:hover {
   border-color: #2c1b40;
 
-  background: #24172f;
+  background: var(--public-action-hover);
 
   box-shadow:
     0 9px 22px rgba(31, 20, 45, 0.16);

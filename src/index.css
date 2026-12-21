@@ -11,6 +11,12 @@
   --muted: #6b7280;
 
   --primary: #9ca3af;
+  --public-action: #7c3aed;
+  --public-action-hover: #6d28d9;
+}
+
+:where(a, button):hover:not(:disabled):not([aria-disabled="true"]) {
+  --public-action: var(--public-action-hover);
 }
 
 * {

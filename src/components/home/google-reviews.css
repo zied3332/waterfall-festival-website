@@ -117,7 +117,7 @@
 .guest-reviews__actions button:disabled { opacity: .35; cursor: default; }
 .guest-reviews__actions button:enabled:hover { background: #543294; }
 .guest-reviews__actions a {
-  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  background: var(--public-action);
   font-size: .86rem;
   font-weight: 750;
   padding: 0 20px;

@@ -181,12 +181,7 @@
 
   border-radius: 6px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #7c3aed,
-      #9333ea
-    );
+  background: var(--public-action);
 
   color: white;
 
@@ -202,14 +197,14 @@
 
   transition:
     transform 0.2s ease,
-    filter 0.2s ease;
+    background-color 0.2s ease;
 }
 
 .navbar__button:hover {
   transform:
     translateY(-2px);
 
-  filter: brightness(1.1);
+  background: var(--public-action-hover);
 }
 
 
@@ -332,7 +327,7 @@
 
   .mobile-nav a.active, .ticket-bar__action {
     color: white;
-    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    background: var(--public-action);
   }
 
   .mobile-nav :focus-visible, .ticket-bar a:focus-visible {

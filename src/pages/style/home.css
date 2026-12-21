@@ -132,25 +132,8 @@
     1px solid rgba(255, 255, 255, 0.06);
 }
 
-.home-reels-opening__identity-copy {
-  min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.home-reels-opening__tagline {
-  margin: 0 0 4px;
-  color: #c084fc;
-  font-size: 0.6rem;
-  font-weight: 850;
-  line-height: 1.2;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
 .home-reels-opening__title {
+  min-width: 0;
   margin: 0;
   color: #ffffff;
 
@@ -163,13 +146,6 @@
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: -0.025em;
-}
-
-.home-reels-opening__location {
-  margin: 4px 0 0;
-  color: rgba(255, 255, 255, 0.46);
-  font-size: 0.68rem;
-  line-height: 1.4;
 }
 
 /* ============================================================
@@ -214,13 +190,7 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
 
   border-radius: 999px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #6d28d9 0%,
-      #9333ea 48%,
-      #a855f7 100%
-    );
+  background: var(--public-action);
 
   box-shadow:
     0 5px 18px rgba(126, 34, 206, 0.22),
@@ -243,7 +213,7 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     transform 180ms ease,
     box-shadow 180ms ease,
     border-color 180ms ease,
-    filter 180ms ease;
+    background-color 180ms ease;
 }
 
 .home-reels-opening__tickets:hover {
@@ -256,7 +226,7 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     0 9px 28px rgba(147, 51, 234, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
-  filter: brightness(1.1);
+  background: var(--public-action-hover);
   color: #ffffff;
 }
 
@@ -368,21 +338,6 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
   text-align: center;
 }
 
-.home-simple-opening__eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-
-  margin-bottom: 17px;
-
-  color: #c084fc;
-  font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .home-simple-opening__content h1 {
   margin: 0;
   color: #ffffff;
@@ -397,30 +352,6 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
   line-height: 0.9;
   letter-spacing: -0.065em;
   text-transform: uppercase;
-}
-
-.home-simple-opening__content > p {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  margin: 20px 0 0;
-
-  color:
-    rgba(255, 255, 255, 0.62);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size: clamp(
-    1rem,
-    2vw,
-    1.4rem
-  );
-
-  font-style: italic;
 }
 
 /* ============================================================
@@ -442,13 +373,7 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
 
   border-radius: 11px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #6d28d9,
-      #9333ea,
-      #a855f7
-    );
+  background: var(--public-action);
 
   box-shadow:
     0 14px 35px rgba(126, 34, 206, 0.32);
@@ -577,25 +502,10 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     padding: 15px 0 18px;
   }
 
-  .home-reels-opening__identity-copy {
-    align-items: center;
-    text-align: center;
-  }
-
-  .home-reels-opening__tagline {
-    margin-bottom: 4px;
-    font-size: 0.52rem;
-    letter-spacing: 0.09em;
-  }
-
   .home-reels-opening__title {
+    text-align: center;
     font-size: 1.1rem;
     line-height: 1.15;
-  }
-
-  .home-reels-opening__location {
-    margin-top: 4px;
-    font-size: 0.65rem;
   }
 
   /* Buttons displayed side by side. */
@@ -652,12 +562,6 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     padding: 45px 0;
   }
 
-  .home-simple-opening__eyebrow {
-    margin-bottom: 12px;
-    font-size: 0.47rem;
-    letter-spacing: 0.1em;
-  }
-
   .home-simple-opening__content h1 {
     max-width: 360px;
 
@@ -668,17 +572,6 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     );
 
     line-height: 0.9;
-  }
-
-  .home-simple-opening__content > p {
-    gap: 2px;
-    margin-top: 13px;
-
-    font-size: clamp(
-      0.8rem,
-      3.5vw,
-      0.98rem
-    );
   }
 
   .home-simple-opening__button {
@@ -709,16 +602,8 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     padding: 13px 0 16px;
   }
 
-  .home-reels-opening__tagline {
-    font-size: 0.48rem;
-  }
-
   .home-reels-opening__title {
     font-size: 1rem;
-  }
-
-  .home-reels-opening__location {
-    font-size: 0.61rem;
   }
 
   .home-reels-opening__actions {
@@ -753,16 +638,8 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     gap: 11px;
   }
 
-  .home-reels-opening__tagline {
-    font-size: 0.44rem;
-  }
-
   .home-reels-opening__title {
     font-size: 0.95rem;
-  }
-
-  .home-reels-opening__location {
-    font-size: 0.58rem;
   }
 
   .home-reels-opening__actions {
@@ -794,16 +671,8 @@ body:has(.home-reels-opening, .home-simple-opening) .navbar__button svg {
     padding: 10px 0 12px;
   }
 
-  .home-reels-opening__tagline {
-    font-size: 0.48rem;
-  }
-
   .home-reels-opening__title {
     font-size: 0.95rem;
-  }
-
-  .home-reels-opening__location {
-    font-size: 0.6rem;
   }
 
   .home-reels-opening__scroll {

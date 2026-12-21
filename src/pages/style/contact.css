@@ -221,7 +221,7 @@
   border: 1px solid #15151f;
   border-radius: 12px;
 
-  background: #111119;
+  background: var(--public-action);
   color: #ffffff;
 
   cursor: pointer;
@@ -246,7 +246,7 @@
 
 .contact-button:hover:not(:disabled) {
   border-color: #2f1a50;
-  background: #211630;
+  background: var(--public-action-hover);
 
   box-shadow: 0 10px 24px rgba(31, 22, 48, 0.18);
 
