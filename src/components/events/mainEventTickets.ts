@@ -1,21 +1,26 @@
 import type { HomepageEventResponse } from "../../services/events.service";
 
-function purchaseLink(value: string | null) {
+type PurchaseEvent = Pick<NonNullable<HomepageEventResponse["event"]>,
+  "status" | "remainingTickets" | "ticketPurchaseUrl">;
+
+export function eventPurchaseUrl(event: PurchaseEvent, siteOrigin = globalThis.location?.origin) {
+  if (event.status !== "PUBLISHED" || (event.remainingTickets != null && event.remainingTickets <= 0)) return;
+  const value = event.ticketPurchaseUrl;
   if (typeof value !== "string") return;
   const candidate = value.trim();
   if (!candidate || !/^https?:\/\/[^/\s?#]/i.test(candidate) || /[\s\\]/.test(candidate)) return;
   try {
     const url = new URL(candidate);
-    if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) {
+    if (url.origin !== siteOrigin && !url.username && !url.password) {
       return url.href;
     }
   } catch {
-    // Invalid provider links fall back to ticket discovery.
+    // Malformed destinations cannot be used for checkout.
   }
 }
 
-// The server owns selection. A manual pin has no implicit end time, but
-// a past start alone cannot establish that checkout remains open.
+// Only AUTO has a selection cutoff. Kickoff changes the date label for a
+// manual pin, while its checkout remains subject to the event safeguards.
 export function mainEventTickets({ event, mode, switchAt }: HomepageEventResponse, now: number) {
   if (!event || event.status !== "PUBLISHED") return null;
   const start = Date.parse(event.date);
@@ -30,7 +35,6 @@ export function mainEventTickets({ event, mode, switchAt }: HomepageEventRespons
     nextCheckAt = Math.min(nextCheckAt, cutoff);
   }
 
-  const soldOut = event.remainingTickets != null && event.remainingTickets <= 0;
   return {
     mode,
     event,
@@ -39,7 +43,7 @@ export function mainEventTickets({ event, mode, switchAt }: HomepageEventRespons
     started,
     // Re-evaluate presentation at kickoff as well as at the AUTO switch.
     nextCheckAt,
-    purchase: soldOut || (manual && started) ? undefined : purchaseLink(event.ticketPurchaseUrl),
+    purchase: eventPurchaseUrl(event),
   };
 }
 
@@ -48,15 +52,17 @@ export function ticketDestinations(
   ticketsEnabled: boolean,
   eventsEnabled: boolean,
 ) {
-  const discovery = ticketsEnabled ? "/tickets" : eventsEnabled ? "/events" : "/";
-  const id = selection?.event.id;
-  const packageDiscovery = ticketsEnabled && id && Number.isSafeInteger(id) && id > 0
-    ? `/tickets?eventId=${id}`
-    : discovery;
+  const fallback = eventsEnabled ? "/events" : "/contact";
+  const checkout = ticketsEnabled ? selection?.purchase : undefined;
+  return { checkout, fallback, ticketsUrl: checkout ?? fallback };
+}
 
-  return {
-    discovery,
-    packageDiscovery,
-    ticketsUrl: (ticketsEnabled && selection?.purchase) || discovery,
-  };
+// Older content can still reference the retired catalogue, including fragments.
+export function isTicketCatalogue(value: string) {
+  try {
+    const url = new URL(value, window.location.origin);
+    return url.origin === window.location.origin && /^\/tickets\/*$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
 }

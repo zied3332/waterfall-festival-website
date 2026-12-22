@@ -1,3 +1,4 @@
+import { eventPurchaseUrl } from "../components/events/mainEventTickets";
 import {
   useEffect,
   useState,
@@ -150,6 +151,7 @@ function EventDetails() {
     );
   }
 
+  const purchase = eventPurchaseUrl(event);
   const formattedDate =
     formatEventDate(event.date);
 
@@ -214,14 +216,15 @@ function EventDetails() {
           </p>
 
           <div className="event-details-hero__actions">
-            <Link
-              to="/tickets"
-              className="event-details-primary-button"
-            >
-              <Ticket size={19} />
-              Get Tickets
-              <ArrowRight size={18} />
-            </Link>
+            {purchase ? (
+              <a href={purchase} className="event-details-primary-button">
+                <Ticket size={19} />
+                Get Tickets
+                <ArrowRight size={18} />
+              </a>
+            ) : (
+              <span className="event-details-primary-button">Tickets unavailable</span>
+            )}
 
             <a
               href="#event-information"
@@ -434,17 +437,18 @@ function EventDetails() {
                 Ready for an unforgettable night?
               </h2>
 
-              <p>
-                Choose your ticket and secure your
-                place at the next Waterfall Festival
-                experience.
-              </p>
-
-              <Link to="/tickets">
-                <Ticket size={19} />
-                Buy Tickets
-                <ArrowRight size={18} />
-              </Link>
+              {purchase ? (
+                <>
+                  <p>Choose your ticket and secure your place at {event.title}.</p>
+                  <a href={purchase}>
+                    <Ticket size={19} />
+                    Buy Tickets
+                    <ArrowRight size={18} />
+                  </a>
+                </>
+              ) : (
+                <p>Tickets are currently unavailable for this event.</p>
+              )}
             </div>
           </section>
         </div>

@@ -1,3 +1,4 @@
+import { eventPurchaseUrl } from "./mainEventTickets";
 import {
   type MouseEvent,
   useEffect,
@@ -119,7 +120,7 @@ function EventDetailsModal({
     "Discover an unforgettable Waterfall Festival experience with music, performances, and tropical island energy.";
 
   const ticketPurchaseUrl =
-    event.ticketPurchaseUrl?.trim() || null;
+    eventPurchaseUrl(event);
 
   function handleBackdropMouseDown(
     mouseEvent: MouseEvent<HTMLDivElement>,

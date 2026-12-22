@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -179,7 +178,7 @@ const packages: ExperiencePackage[] = [
   },
 ];
 
-function PremiumExperiencesSection({ discoveryUrl }: { discoveryUrl: string }) {
+function PremiumExperiencesSection({ ticketsUrl }: { ticketsUrl: string }) {
   const [
     activePackage,
     setActivePackage,
@@ -550,9 +549,9 @@ function PremiumExperiencesSection({ discoveryUrl }: { discoveryUrl: string }) {
                 )}
               </div>
 
-              <Link to={discoveryUrl} className="premium-offer__cta">
+              <a href={ticketsUrl} className="premium-offer__cta">
                 {currentPackage.buttonLabel}
-              </Link>
+              </a>
 
               <div className="premium-offer__note">
                 {currentPackage.id ===
@@ -564,9 +563,8 @@ function PremiumExperiencesSection({ discoveryUrl }: { discoveryUrl: string }) {
                 )}
 
                 <p>
-                  {
-                    currentPackage.note
-                  }
+                  Check package availability at the event checkout.{" "}
+                  {currentPackage.note}
                 </p>
               </div>
             </div>

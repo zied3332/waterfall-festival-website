@@ -1,3 +1,4 @@
+import { isTicketCatalogue } from "../events/mainEventTickets";
 import {
   useCallback,
   useEffect,
@@ -301,7 +302,7 @@ function createPreviewExperiences(
   );
 }
 
-function ExperiencePreviewSection() {
+function ExperiencePreviewSection({ ticketsUrl }: { ticketsUrl: string }) {
   const [
     experiencePage,
     setExperiencePage,
@@ -370,10 +371,11 @@ function ExperiencePreviewSection() {
     experiencePage?.buttonText?.trim() ||
     "Explore the experience";
 
-  const buttonUrl =
+  const configuredUrl =
     experiencePage?.buttonUrl?.trim() ||
     "/experience";
 
+  const buttonUrl = isTicketCatalogue(configuredUrl) ? ticketsUrl : configuredUrl;
   const isExternalButton =
     /^https?:\/\//i.test(buttonUrl);
 

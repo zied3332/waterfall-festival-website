@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatEventDate, formatEventWeekday } from "../components/events/eventDates";
 
 type Props = {
-  links: { label: string; to: string }[];
+  links: { label: string; to: string; external?: boolean }[];
   mainEvent: MainEventTickets;
 };
 
@@ -76,8 +76,10 @@ export default function MobileNavigation({ links, ...bar }: Props) {
           <ChevronLeft size={19} aria-hidden="true" />
         </button>
         <div className="mobile-nav__links" ref={track}>
-          {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>
+          {links.map(({ to, label, external }) => external ? (
+            <a key={label} href={to}>{label}</a>
+          ) : (
+            <NavLink key={label} to={to} end={to === "/"}>{label}</NavLink>
           ))}
         </div>
         <button type="button" aria-label="Scroll navigation right" disabled={edges.end} onClick={() => move(1)}>

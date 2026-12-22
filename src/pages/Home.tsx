@@ -188,7 +188,7 @@ function Home({ mainEvent }: { mainEvent: MainEventTickets }) {
           ====================================================== */}
 
       <DeferredSection id="premium-experiences">
-        <PremiumExperiencesSection discoveryUrl={mainEvent.packageDiscovery} />
+        <PremiumExperiencesSection ticketsUrl={ticketsUrl} />
       </DeferredSection>
 
       {/* ======================================================
@@ -207,7 +207,7 @@ function Home({ mainEvent }: { mainEvent: MainEventTickets }) {
 
       {experienceEnabled && (
         <DeferredSection id="experience-preview">
-          <ExperiencePreviewSection />
+          <ExperiencePreviewSection ticketsUrl={ticketsUrl} />
         </DeferredSection>
       )}
 

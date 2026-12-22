@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { eventPurchaseUrl } from "./mainEventTickets";
 import {
   CalendarDays,
   MapPin,
@@ -45,9 +47,7 @@ function EventCard({
     event.location?.trim() ||
     "Koh Phangan, Thailand";
 
-  const ticketUrl =
-    event.ticketPurchaseUrl?.trim() ||
-    "";
+  const ticketUrl = eventPurchaseUrl(event);
 
   const cardContent = (
     <div className="event-card">
@@ -158,12 +158,9 @@ function EventCard({
    * Event without ticket URL.
    */
   return (
-    <div
-      className="event-card__link"
-      aria-label={`${event.title} - tickets coming soon`}
-    >
+    <Link className="event-card__link" to={`/events/${event.slug}`} aria-label={`View ${event.title}`}>
       {cardContent}
-    </div>
+    </Link>
   );
 }
 

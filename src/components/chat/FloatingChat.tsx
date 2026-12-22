@@ -1,3 +1,4 @@
+import { isTicketCatalogue } from "../events/mainEventTickets";
 import {
   type FormEvent,
   type MouseEventHandler,
@@ -219,12 +220,14 @@ function prepareSources(
 }
 
 type FloatingChatProps = {
+  ticketsUrl: string;
+  ticketFallback: string;
   trigger: HTMLButtonElement | null;
   openChat: MouseEventHandler<HTMLButtonElement>;
   closePanel: () => void;
 };
 
-function FloatingChat({ trigger, openChat, closePanel }: FloatingChatProps) {
+function FloatingChat({ ticketsUrl, ticketFallback, trigger, openChat, closePanel }: FloatingChatProps) {
   const open = trigger !== null;
 
   const [inputValue, setInputValue] =
@@ -437,6 +440,19 @@ function FloatingChat({ trigger, openChat, closePanel }: FloatingChatProps) {
   function renderSourceLink(
     source: AssistantSource,
   ) {
+    // A product-specific catalogue fragment must not buy an unrelated event.
+    if (source.url && isTicketCatalogue(source.url)) {
+      const url = new URL(source.url, window.location.origin);
+      if (!url.hash && !url.search && ticketsUrl !== ticketFallback) {
+        return <a key={getSourceKey(source)} className="assistant-resource" href={ticketsUrl}>Tickets</a>;
+      }
+      return (
+        <Link key={getSourceKey(source)} className="assistant-resource" to={ticketFallback} onClick={closePanel}>
+          {ticketFallback === "/events" ? "Browse events" : "Contact us"}
+        </Link>
+      );
+    }
+
     const SourceIcon =
       getSourceIcon(source.type);
 

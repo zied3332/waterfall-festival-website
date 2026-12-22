@@ -65,23 +65,6 @@ function UpcomingEventsSection() {
     void loadEvents();
   }, [loadEvents]);
 
-  function handleOpenEvent(
-    event: Event,
-  ): void {
-    const ticketUrl =
-      event.ticketPurchaseUrl?.trim();
-
-    if (!ticketUrl) {
-      return;
-    }
-
-    window.open(
-      ticketUrl,
-      "_blank",
-      "noopener,noreferrer",
-    );
-  }
-
   return (
     <>
       <section className="events-section">
@@ -223,12 +206,7 @@ function UpcomingEventsSection() {
                   <SwiperSlide
                     key={event.id}
                   >
-                    <EventCard
-                      event={event}
-                      onOpen={
-                        handleOpenEvent
-                      }
-                    />
+                    <EventCard event={event} />
                   </SwiperSlide>
                 ))}
               </Swiper>

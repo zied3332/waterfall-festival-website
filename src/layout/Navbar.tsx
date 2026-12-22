@@ -228,14 +228,14 @@ export default function Navbar({ mainEvent }: { mainEvent: MainEventTickets }) {
               .map((navigationLink) =>
                 navigationLink.external ? (
                   <a
-                    key={navigationLink.to}
+                    key={navigationLink.label}
                     href={navigationLink.to}
                   >
                     {navigationLink.label}
                   </a>
                 ) : (
                   <NavLink
-                    key={navigationLink.to}
+                    key={navigationLink.label}
                     to={navigationLink.to}
                     end={
                       navigationLink.to === "/"
@@ -326,7 +326,7 @@ export default function Navbar({ mainEvent }: { mainEvent: MainEventTickets }) {
 
       <MobileNavigation
         links={navigationLinks.filter(link => link.isVisible).map(link => ({
-          label: link.label, to: link.external ? "/tickets" : link.to,
+          label: link.label, to: link.to, external: link.external,
         }))}
         mainEvent={mainEvent}
       />

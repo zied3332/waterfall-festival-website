@@ -1,3 +1,4 @@
+import TicketRedirect from "./components/events/TicketRedirect";
 import { useMainEventTickets } from "./hooks/useMainEventTickets";
 import {
   type MouseEvent,
@@ -85,7 +86,7 @@ function GalleryRoute() {
 function RouteLoading() {
   return <div className="route-status" role="status">Loading page...</div>;
 }
-const Tickets = lazy(() => import("./pages/Tickets"));
+
 const Venue = lazy(() => import("./pages/Venue"));
 
 /* =========================================================
@@ -96,7 +97,7 @@ function AppContent() {
   const location =
     useLocation();
 
-  const { settings } = useWebsiteSettings();
+  const { settings, isLoading: settingsLoading } = useWebsiteSettings();
   const [panel, setPanel] = useState<HTMLButtonElement | null>(null);
   const [pageKey, setPageKey] = useState(location.key);
 
@@ -282,7 +283,7 @@ function AppContent() {
           <Route
             path="/tickets"
             element={
-              <Tickets />
+              <TicketRedirect mainEvent={mainEvent} settingsLoading={settingsLoading} />
             }
           />
 
@@ -449,11 +450,13 @@ function AppContent() {
       </main>
 
       {!isAdminPage && (
-        <Footer openChat={openChat} />
+        <Footer openChat={openChat} ticketsUrl={mainEvent.ticketsUrl} />
       )}
 
       {!isAdminPage && openChat && (
         <FloatingChat
+          ticketFallback={mainEvent.fallback}
+          ticketsUrl={mainEvent.ticketsUrl}
           trigger={panel}
           openChat={openChat}
           closePanel={closePanel}

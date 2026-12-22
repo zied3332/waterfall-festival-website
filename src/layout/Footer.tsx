@@ -56,7 +56,7 @@ function FooterLinkGroup({
 
       <ul>
         {visibleLinks.map((link) => (
-          <li key={"to" in link ? link.to : "assistant"}>
+          <li key={link.label}>
             {"to" in link ? (
               <Link to={link.to}>{link.label}</Link>
             ) : (
@@ -72,10 +72,11 @@ function FooterLinkGroup({
 }
 
 type FooterProps = {
+  ticketsUrl: string;
   openChat?: MouseEventHandler<HTMLButtonElement>;
 };
 
-function Footer({ openChat }: FooterProps) {
+function Footer({ openChat, ticketsUrl }: FooterProps) {
   const { settings } =
     useWebsiteSettings();
 
@@ -137,7 +138,7 @@ const logoUrl =
   const visitorLinks: FooterLink[] = [
     {
       label: "Tickets",
-      to: "/tickets",
+      to: ticketsUrl,
       isVisible:
         settings?.ticketsPageEnabled !== false,
     },
