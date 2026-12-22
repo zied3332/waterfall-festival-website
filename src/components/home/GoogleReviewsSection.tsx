@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import GoogleReviewCard, { Stars, type GoogleReview } from "./GoogleReviewCard";
+import { selectedReviews } from "./googleReviews.data";
 import "./google-reviews.css";
 
 export type GoogleReviews = {
@@ -10,7 +11,7 @@ export type GoogleReviews = {
   listingUrl?: string;
 };
 
-export default function GoogleReviewsSection({ data }: { data?: GoogleReviews | null }) {
+export default function GoogleReviewsSection({ data = selectedReviews }: { data?: GoogleReviews | null }) {
   if (!data?.reviews.length) return null;
   return <ReviewsCarousel {...data} />;
 }
@@ -47,8 +48,8 @@ function ReviewsCarousel({ reviews, rating, count, listingUrl }: GoogleReviews) 
       <div className="guest-reviews__inner">
         <div className="guest-reviews__heading">
           <div>
-            <span>Reviews</span>
-            <h2 id="guest-title">What our <em>guests say</em></h2>
+            <span>Selected customer reviews</span>
+            <h2 id="guest-title">What our <span>guests say</span></h2>
           </div>
           <div className="guest-reviews__summary">
             {rating != null && rating >= 1 && rating <= 5 && (
@@ -78,7 +79,7 @@ function ReviewsCarousel({ reviews, rating, count, listingUrl }: GoogleReviews) 
           </div>
           {listingUrl && (
             <a href={listingUrl} target="_blank" rel="noopener noreferrer">
-              Read All Google Reviews <ArrowUpRight size={16} aria-hidden="true" />
+              READ ALL REVIEWS ON GOOGLE <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
         </div>

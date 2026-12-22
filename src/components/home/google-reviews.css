@@ -28,7 +28,7 @@
   letter-spacing: -.05em;
   text-transform: uppercase;
 }
-.guest-reviews em { color: #a78bfa; font-style: normal; }
+.guest-card p strong { display: block; font-size: .82rem; color: #c7abff; }
 .guest-reviews__summary {
   flex: none;
   display: grid;
@@ -64,7 +64,6 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  min-height: 322px;
   scroll-snap-align: start;
   background: linear-gradient(145deg, #1b172b, #10101c);
   border: 1px solid #ffffff21;
@@ -118,6 +117,8 @@
 .guest-reviews__actions button:enabled:hover { background: #543294; }
 .guest-reviews__actions a {
   background: var(--public-action);
+  text-align: center;
+  max-width: 100%;
   font-size: .86rem;
   font-weight: 750;
   padding: 0 20px;
@@ -136,12 +137,12 @@
   .guest-reviews__actions { padding-right: var(--chat-space, 76px); }
 }
 @media (max-width: 640px) {
-  .guest-reviews em { display: block; }
+  .guest-reviews h2 span { display: block; }
   .guest-reviews { padding: 44px 16px 58px; }
   .guest-reviews__heading { gap: 18px; }
   .guest-reviews__summary { padding: 10px 16px; }
   .guest-reviews__track { grid-auto-columns: 90%; gap: 12px; margin-block: 20px; }
-  .guest-card { padding: 18px; min-height: 306px; }
+  .guest-card { padding: 18px; }
   .guest-reviews__actions { flex-direction: column; align-items: flex-start; gap: 14px; }
   .guest-reviews__actions a { font-size: .8rem; padding-inline: 14px; }
 }

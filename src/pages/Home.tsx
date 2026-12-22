@@ -27,10 +27,9 @@ const UpcomingEventsSection = lazy(() => import("../components/events/UpcomingEv
 const ExperiencePreviewSection = lazy(() => import("../components/experience/ExperiencePreviewSection"));
 const PremiumExperiencesSection = lazy(() => import("../components/home/PremiumExperiencesSection"));
 const GalleryPreviewSection = lazy(() => import("../components/gallery/GalleryPreviewSection"));
-// No authorized reviews feed yet. Do not mount an empty deferred section.
-const ReviewsPreview = import.meta.env.DEV && new URLSearchParams(location.search).has("previewReviews")
+const ReviewsSection = import.meta.env.DEV && new URLSearchParams(location.search).has("previewReviews")
   ? lazy(() => import("../components/home/GoogleReviewsPreview"))
-  : null;
+  : lazy(() => import("../components/home/GoogleReviewsSection"));
 
 const FAQPreviewSection = lazy(() => import("../components/faq/FAQPreviewSection"));
 
@@ -283,11 +282,9 @@ function Home() {
         </DeferredSection>
       )}
 
-      {ReviewsPreview && (
-        <DeferredSection id="guest-reviews">
-          <ReviewsPreview />
-        </DeferredSection>
-      )}
+      <DeferredSection id="guest-reviews">
+        <ReviewsSection />
+      </DeferredSection>
 
       {/* ======================================================
           FAQ

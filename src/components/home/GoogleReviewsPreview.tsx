@@ -25,7 +25,7 @@ const sample: GoogleReviews = {
 export default function GoogleReviewsPreview() {
   const variant = new URLSearchParams(location.search).get("previewReviews");
   if (variant === "empty") return <GoogleReviewsSection data={{ reviews: [] }} />;
-  if (variant === "missing") return <GoogleReviewsSection />;
+  if (variant === "missing") return <GoogleReviewsSection data={null} />;
   return (
     <>
       <p style={{ background: "#291c42", color: "white", padding: 8, textAlign: "center" }}>

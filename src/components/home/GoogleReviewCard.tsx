@@ -28,7 +28,7 @@ export function Stars({ rating }: { rating: number }) {
 }
 
 const publicationDate = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "medium", timeZone: "Asia/Bangkok",
+  month: "long", year: "numeric", timeZone: "Asia/Bangkok",
 });
 
 export default function GoogleReviewCard({ review }: { review: GoogleReview }) {
@@ -68,7 +68,7 @@ export default function GoogleReviewCard({ review }: { review: GoogleReview }) {
       </header>
       <Stars rating={review.rating} />
       <p ref={paragraph} id={id} className={expanded ? undefined : "guest-card__excerpt"} dir="auto">
-        {review.text}
+        <strong>Review summary</strong> {review.text}
       </p>
       {overflow && (
         <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
