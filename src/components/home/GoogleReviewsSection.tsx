@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import GoogleReviewCard, { Stars, type GoogleReview } from "./GoogleReviewCard";
 import { selectedReviews } from "./googleReviews.data";
+import googleLogo from "./google-g.png";
 import "./google-reviews.css";
 
 export type GoogleReviews = {
@@ -51,13 +52,21 @@ function ReviewsCarousel({ reviews, rating, count, listingUrl }: GoogleReviews) 
             <span>Selected customer reviews</span>
             <h2 id="guest-title">What our <span>guests say</span></h2>
           </div>
-          <div className="guest-reviews__summary">
-            {rating != null && rating >= 1 && rating <= 5 && (
-              <><strong>{rating}</strong><Stars rating={rating} /></>
-            )}
-            <span>Google Maps{count != null && Number.isInteger(count) && count > 0
-              ? " \u00b7 " + count.toLocaleString("en-US") + (count === 1 ? " review" : " reviews") : ""}</span>
-          </div>
+          {listingUrl && rating != null && rating >= 1 && rating <= 5 && (
+            <a className="guest-reviews__summary" href={listingUrl} target="_blank" rel="noopener noreferrer">
+              <span className="guest-reviews__brand">
+                <img src={googleLogo} width={22} height={22} alt="" />
+                Google Reviews
+              </span>
+              <strong aria-hidden="true">{rating}</strong>
+              <Stars rating={rating} />
+              {count != null && Number.isInteger(count) && count > 0 && (
+                <span className="guest-reviews__count">
+                  {count.toLocaleString("en-US")} {count === 1 ? "review" : "reviews"}
+                </span>
+              )}
+            </a>
+          )}
         </div>
         <div className="guest-reviews__track" tabIndex={0} ref={track}
           role="group" aria-label="Guest reviews" onKeyDown={event => {

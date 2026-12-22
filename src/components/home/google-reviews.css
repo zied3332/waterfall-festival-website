@@ -34,14 +34,25 @@
   display: grid;
   grid-template-columns: auto auto;
   align-items: center;
-  gap: 2px 14px;
+  gap: 6px 12px;
+  color: #fff;
+  text-decoration: none;
   background: #211637;
   border: 1px solid #a78bfa55;
   border-radius: 18px;
-  padding: 16px 22px;
+  padding: 14px 18px;
 }
-.guest-reviews__summary strong { grid-row: span 2; font-size: 2.25rem; line-height: 1.15; }
-.guest-reviews__summary > span:last-child { color: #e5def7; font-size: .8rem; }
+.guest-reviews__summary:hover { border-color: #a78bfa; }
+.guest-reviews__brand {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .95rem;
+  font-weight: 750;
+}
+.guest-reviews__summary strong { font-size: 2.25rem; line-height: 1.1; }
+.guest-reviews__count { grid-column: 1 / -1; font-size: .8rem; }
 .guest-stars { display: inline-flex; gap: 3px; }
 .guest-stars > span { position: relative; color: #887e9d; }
 .guest-stars span span { position: absolute; inset: 0; overflow: hidden; color: #ffbf54; }
