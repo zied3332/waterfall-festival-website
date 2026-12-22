@@ -288,7 +288,7 @@ function AdminCalendarEventImage({
   );
 }
 
-function Calendar() {
+function Calendar({ ticketsUrl }: { ticketsUrl: string }) {
   const today = useMemo(
     () => new Date(),
     [],
@@ -1096,9 +1096,9 @@ function Calendar() {
                 Explore events
               </Link>
 
-              <Link
+              <a
                 className="public-calendar__primary-link"
-                to="/tickets"
+                href={ticketsUrl}
               >
                 <Ticket
                   size={17}
@@ -1106,7 +1106,7 @@ function Calendar() {
                 />
 
                 Get tickets
-              </Link>
+              </a>
             </div>
           </section>
         </div>

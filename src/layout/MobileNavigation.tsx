@@ -1,3 +1,4 @@
+import type { MainEventTickets } from "../hooks/useMainEventTickets";
 import { useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -5,22 +6,24 @@ import { formatEventDate, formatEventWeekday } from "../components/events/eventD
 
 type Props = {
   links: { label: string; to: string }[];
-  eventDate: string | null | undefined;
-  ticketsUrl: string;
+  mainEvent: MainEventTickets;
 };
 
-function TicketBar({ eventDate, ticketsUrl }: Omit<Props, "links">) {
+function TicketBar({ mainEvent }: Omit<Props, "links">) {
+  const { selection, loading, ticketsUrl } = mainEvent;
+  const eventDate = selection?.date;
+  const label = selection?.started ? "Main event" : "Next event";
   return (
-    <aside className="ticket-bar" aria-label="Next festival event">
+    <aside className="ticket-bar" aria-label={label}>
       <div className="ticket-bar__date" aria-live="polite" aria-atomic="true">
-        <span>Next event</span>
+        <span>{label}</span>
         {eventDate ? (
           <time dateTime={eventDate}>
             <strong>{formatEventWeekday(eventDate)}</strong>
             {formatEventDate(eventDate, true)}
           </time>
         ) : (
-          <strong>{eventDate === undefined ? "Checking date..." : "Date to be announced"}</strong>
+          <strong>{loading ? "Checking date..." : "Date to be announced"}</strong>
         )}
       </div>
       <a className="ticket-bar__action" href={ticketsUrl}>

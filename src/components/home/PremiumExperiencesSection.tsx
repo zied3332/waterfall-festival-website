@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,9 +19,6 @@ import type {
 } from "react";
 
 import "./PremiumExperiencesSection.css";
-
-const EVENTPOP_URL =
-  "https://www.eventpop.me/e/169991";
 
 type PackageType =
   | "vip"
@@ -181,7 +179,7 @@ const packages: ExperiencePackage[] = [
   },
 ];
 
-function PremiumExperiencesSection() {
+function PremiumExperiencesSection({ discoveryUrl }: { discoveryUrl: string }) {
   const [
     activePackage,
     setActivePackage,
@@ -552,16 +550,9 @@ function PremiumExperiencesSection() {
                 )}
               </div>
 
-              <a
-                href={
-                  EVENTPOP_URL
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="premium-offer__cta"
-              >
+              <Link to={discoveryUrl} className="premium-offer__cta">
                 {currentPackage.buttonLabel}
-              </a>
+              </Link>
 
               <div className="premium-offer__note">
                 {currentPackage.id ===

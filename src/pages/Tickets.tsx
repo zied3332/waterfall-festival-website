@@ -5,7 +5,7 @@ import {
   useState,
 } from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   ArrowRight,
@@ -182,12 +182,26 @@ function getTicketIcon(category: string) {
 }
 
 function Tickets() {
+  const [params, setParams] = useSearchParams();
+  const id = Number(params.get("eventId"));
+  const eventId = Number.isSafeInteger(id) && id > 0 ? id : undefined;
+
+  function browseAll() {
+    params.delete("eventId");
+    setParams(params);
+  }
+
+  // Keep a deep link scoped to its event even when it has no listed tickets.
+  return <TicketCatalogue key={eventId ?? ALL_EVENTS} eventId={eventId} browseAll={browseAll} />;
+}
+
+function TicketCatalogue({ eventId, browseAll }: { eventId?: number; browseAll: () => void }) {
   const [tickets, setTickets] = useState<
     TicketPreview[]
   >([]);
 
   const [selectedEventId, setSelectedEventId] =
-    useState(ALL_EVENTS);
+    useState(eventId?.toString() ?? ALL_EVENTS);
 
   const [
     selectedCategory,
@@ -219,7 +233,7 @@ function Tickets() {
 
         setError(null);
 
-        const response = await getPublicTickets();
+        const response = await getPublicTickets({ eventId });
 
         setTickets(response.data);
       } catch (loadError) {
@@ -233,7 +247,7 @@ function Tickets() {
         setIsRefreshing(false);
       }
     },
-    [],
+    [eventId],
   );
 
   useEffect(() => {
@@ -393,10 +407,12 @@ function Tickets() {
     );
   }, [filteredTickets]);
 
-  function handleEventChange(
-    eventId: string,
-  ): void {
-    setSelectedEventId(eventId);
+  function handleEventChange(value: string): void {
+    if (eventId && value === ALL_EVENTS) {
+      browseAll();
+      return;
+    }
+    setSelectedEventId(value);
     setSelectedCategory(
       ALL_CATEGORIES,
     );
@@ -453,7 +469,7 @@ function Tickets() {
                     available
                   </strong>
 
-                  <span>Across all events</span>
+                  <span>{eventId ? "For this event" : "Across all events"}</span>
                 </div>
               </div>
             )}
@@ -488,6 +504,9 @@ function Tickets() {
                     All Events
                   </option>
 
+                  {eventId && !selectedEvent && (
+                    <option value={eventId}>Selected event</option>
+                  )}
                   {events.map((event) => (
                     <option
                       value={event.id}
@@ -651,7 +670,7 @@ function Tickets() {
                     aria-hidden="true"
                   />
 
-                  Tickets on sale now
+                  {eventId ? "Ticket options" : "Tickets on sale now"}
                 </strong>
 
                 <span>

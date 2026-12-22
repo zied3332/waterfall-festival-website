@@ -1,3 +1,4 @@
+import type { MainEventTickets } from "../hooks/useMainEventTickets";
 
 import { lazy } from "react";
 
@@ -25,7 +26,8 @@ const ReviewsSection = import.meta.env.DEV && new URLSearchParams(location.searc
 
 const FAQPreviewSection = lazy(() => import("../components/faq/FAQPreviewSection"));
 
-function Home({ ticketsUrl }: { ticketsUrl: string }) {
+function Home({ mainEvent }: { mainEvent: MainEventTickets }) {
+  const { ticketsUrl } = mainEvent;
   const { settings } = useWebsiteSettings();
 
   /*
@@ -186,7 +188,7 @@ function Home({ ticketsUrl }: { ticketsUrl: string }) {
           ====================================================== */}
 
       <DeferredSection id="premium-experiences">
-        <PremiumExperiencesSection />
+        <PremiumExperiencesSection discoveryUrl={mainEvent.packageDiscovery} />
       </DeferredSection>
 
       {/* ======================================================

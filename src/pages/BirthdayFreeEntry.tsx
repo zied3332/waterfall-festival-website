@@ -1,7 +1,4 @@
-import {
-  useEffect,
-  useState,
-} from "react";
+import type { MainEventTickets } from "../hooks/useMainEventTickets";
 
 import {
   ArrowRight,
@@ -27,16 +24,8 @@ import {
 } from "react-router-dom";
 
 import {
-  getHomepageEvent,
-} from "../services/public.service";
-
-import {
   getApiMediaUrl,
 } from "../services/api.service";
-
-import type {
-  Event,
-} from "../types/event";
 
 import "./style/birthday-free-entry.css";
 
@@ -100,60 +89,10 @@ function formatEventTime(
   ).format(new Date(date));
 }
 
-function BirthdayFreeEntry() {
-  const [
-    mainEvent,
-    setMainEvent,
-  ] = useState<Event | null>(null);
-
-  const [
-    loading,
-    setLoading,
-  ] = useState(true);
-
-  const [
-    error,
-    setError,
-  ] = useState("");
-
-  const birthdayMonth =
-    getThailandMonth();
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadMainEvent() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response =
-          await getHomepageEvent();
-
-        if (!cancelled) {
-          setMainEvent(
-            response.event,
-          );
-        }
-      } catch {
-        if (!cancelled) {
-          setError(
-            "We couldn't load the main event right now.",
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadMainEvent();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+function BirthdayFreeEntry({ tickets }: { tickets: MainEventTickets }) {
+  const { selection, loading, error } = tickets;
+  const mainEvent = selection?.event;
+  const birthdayMonth = getThailandMonth();
 
   const posterUrl =
     getApiMediaUrl(
@@ -387,12 +326,11 @@ function BirthdayFreeEntry() {
         <div className="birthday-shell">
           <header className="birthday-heading birthday-heading--left">
             <div className="birthday-heading__eyebrow">
-              Next Waterfall
+              {selection?.started ? "Waterfall Festival" : "Next Waterfall"}
             </div>
 
             <h2>
-              Your Next Chance
-              To Celebrate
+              {selection?.started ? "Selected Event" : "Your Next Chance To Celebrate"}
             </h2>
           </header>
 
@@ -405,7 +343,7 @@ function BirthdayFreeEntry() {
           {!loading &&
             error && (
               <div className="birthday-status-card">
-                {error}
+                We couldn&apos;t load the main event right now.
               </div>
             )}
 
@@ -430,7 +368,7 @@ function BirthdayFreeEntry() {
                       aria-hidden="true"
                     />
 
-                    Next Event
+                    {selection.started ? "Main Event" : "Next Event"}
                   </div>
 
                   <h3>

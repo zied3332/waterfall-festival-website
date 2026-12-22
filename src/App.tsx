@@ -128,11 +128,11 @@ function AppContent() {
       "/admin",
     );
 
-  const selection = useMainEventTickets(!isAdminPage);
-  const ticketsEnabled = settings?.ticketsPageEnabled !== false;
-  const discovery = ticketsEnabled ? "/tickets" : settings?.eventsPageEnabled !== false ? "/events" : "/";
-  const ticketsUrl = (ticketsEnabled && selection?.purchase) || discovery;
-  const eventDate = selection === undefined ? undefined : selection?.date ?? null;
+  const mainEvent = useMainEventTickets(
+    !isAdminPage,
+    settings?.ticketsPageEnabled !== false,
+    settings?.eventsPageEnabled !== false,
+  );
 
   /* =========================================================
      RESTORE ADMIN SESSION
@@ -233,7 +233,7 @@ function AppContent() {
   return (
     <>
       {!isAdminPage && (
-        <Navbar ticketsUrl={ticketsUrl} eventDate={eventDate} />
+        <Navbar mainEvent={mainEvent} />
       )}
 
       <main>
@@ -247,7 +247,7 @@ function AppContent() {
           <Route
             path="/"
             element={
-              <Home ticketsUrl={ticketsUrl} />
+              <Home mainEvent={mainEvent} />
             }
           />
 
@@ -261,14 +261,14 @@ function AppContent() {
           <Route
             path="/calendar"
             element={
-              <Calendar />
+              <Calendar ticketsUrl={mainEvent.ticketsUrl} />
             }
           />
 
           <Route
             path="/birthday-free-entry"
             element={
-              <BirthdayFreeEntry />
+              <BirthdayFreeEntry tickets={mainEvent} />
             }
           />
 
@@ -289,7 +289,7 @@ function AppContent() {
           <Route
             path="/experience"
             element={
-              <Experience />
+              <Experience ticketsUrl={mainEvent.ticketsUrl} />
             }
           />
 

@@ -1,3 +1,4 @@
+import type { MainEventTickets } from "../hooks/useMainEventTickets";
 import {
   Link,
   NavLink,
@@ -59,12 +60,8 @@ function resolveImageUrl(
   return fallbackUrl;
 }
 
-type NavbarProps = {
-  ticketsUrl: string;
-  eventDate: string | null | undefined;
-};
-
-export default function Navbar({ ticketsUrl, eventDate }: NavbarProps) {
+export default function Navbar({ mainEvent }: { mainEvent: MainEventTickets }) {
+  const { ticketsUrl } = mainEvent;
   const { settings } =
     useWebsiteSettings();
 
@@ -331,8 +328,7 @@ export default function Navbar({ ticketsUrl, eventDate }: NavbarProps) {
         links={navigationLinks.filter(link => link.isVisible).map(link => ({
           label: link.label, to: link.external ? "/tickets" : link.to,
         }))}
-        eventDate={eventDate}
-        ticketsUrl={ticketsUrl}
+        mainEvent={mainEvent}
       />
     </>
   );

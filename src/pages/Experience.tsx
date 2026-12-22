@@ -116,7 +116,7 @@ const highlights = [
   },
 ];
 
-function Experience() {
+function Experience({ ticketsUrl }: { ticketsUrl: string }) {
   return (
     <main className="experience-page">
       <section className="experience-hero">
@@ -363,9 +363,9 @@ function Experience() {
               unforgettable night in Koh Phangan.
             </p>
 
-            <Link
+            <a
               className="experience-cta__button"
-              to="/tickets"
+              href={ticketsUrl}
             >
               Get Your Tickets
 
@@ -373,7 +373,7 @@ function Experience() {
                 size={18}
                 aria-hidden="true"
               />
-            </Link>
+            </a>
           </section>
 
           <div className="experience-mobile-note">
