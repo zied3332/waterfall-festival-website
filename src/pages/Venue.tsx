@@ -1,185 +1,92 @@
 import type { MouseEventHandler } from "react";
+import { Link } from "react-router-dom";
 import {
-  Bot,
-  MapPin,
-  MessageCircle,
-  Phone,
+  Bot, Car, Cross, Crown, DoorOpen, MapPin, MessageCircle, Phone, Toilet, Utensils,
 } from "lucide-react";
-
 import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
-
-import mapPreview from "./style/festival-map-preview.webp";
-import festivalMap from "./style/festival-map.png";
-
+import VenueMap from "./VenueMap";
 import {
-  googleMapsUrl,
-  phoneHref,
-  venueAddress,
-  venueName,
-  whatsappHref,
+  phoneHref, phoneNumber, venueAddress, venueListingUrl, venueName, whatsappHref,
 } from "./venueContact";
-
+import "./style/compact-hero.css";
 import "./style/venue.css";
 
-const mapItems = [
-  { number: "🚪", name: "Entrance" },
-  { number: "1", name: "Main Stage" },
-  { number: "2", name: "Sky Stage" },
-  { number: "3", name: "Secret Stage" },
-  { number: "4", name: "Panorama Stage" },
-  { number: "VIP", name: "VIP Zone" },
-  { number: "🚻", name: "Toilets" },
-  { number: "⛑", name: "First Aid" },
-  { number: "🍔", name: "Food Area" },
-  { number: "🅿", name: "Parking Area" },
+const stages = ["Main Stage", "Sky Stage", "Secret Stage", "Panorama Stage"];
+const facilities = [
+  { name: "Entrance", Icon: DoorOpen },
+  { name: "VIP Zone", Icon: Crown },
+  { name: "Food Area", Icon: Utensils },
+  { name: "Parking Area", Icon: Car },
+  { name: "Toilets", Icon: Toilet },
+  { name: "First Aid", Icon: Cross },
 ];
 
-function Venue({ openChat }: { openChat?: MouseEventHandler<HTMLButtonElement> }) {
-  const { settings } =
-    useWebsiteSettings();
-
-  const festivalName =
-    settings?.festivalName?.trim() ||
-    "Waterfall Festival";
-
-  const assistantName =
-    settings?.assistantName?.trim() ||
-    "AI Assistant";
+export default function Venue({ openChat }: { openChat?: MouseEventHandler<HTMLButtonElement> }) {
+  const { settings } = useWebsiteSettings();
+  const showContact = settings?.contactFormEnabled !== false;
 
   return (
-    <section className="venue-page">
-      <div className="venue-container">
-        <p className="venue-label">
-          Venue
-        </p>
+    <div className="venue-page">
+      <header className="compact-hero">
+        <div className="compact-hero-content">
+          <p className="compact-hero-label">The Venue</p>
+          <h1 className="compact-hero-title">Explore Waterfall</h1>
+          <p className="compact-hero-description">Ban Tai, Koh Phangan, Thailand</p>
+        </div>
+      </header>
 
-        <h1 className="venue-title">
-          Festival Map
-        </h1>
-
-        <p className="venue-description">
-          Explore {festivalName} before you
-          arrive. Find every stage, food
-          court, VIP area, parking zone, and
-          important facility at{" "}
-          {venueName}.
-        </p>
-
-        <div className="venue-grid">
-          <div className="venue-map-card">
-            <a href={festivalMap} target="_blank" rel="noopener noreferrer">
-              <img
-                src={mapPreview}
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-                alt={`${festivalName} venue map`}
-                className="venue-map-image"
-                onError={(event) => {
-                  if (event.currentTarget.getAttribute("src") !== festivalMap) {
-                    event.currentTarget.src = festivalMap;
-                  }
-                }}
-              />
-              View full-resolution map
+      <div className="venue-content">
+        <section className="venue-arrival">
+          <div>
+            <h2>{venueName}</h2>
+            <p>{venueAddress}</p>
+            <a href={phoneHref}>{phoneNumber}</a>
+          </div>
+          <div className="venue-actions">
+            <a className="venue-button venue-primary" href={venueListingUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin aria-hidden="true" /> OPEN IN GOOGLE MAPS
+            </a>
+            <a className="venue-button" href={phoneHref}><Phone aria-hidden="true" /> Call Venue</a>
+            <a className="venue-button" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden="true" /> WhatsApp
             </a>
           </div>
+        </section>
 
-          <div className="venue-info-card">
-            <h2>Key Locations</h2>
-
-            <div className="venue-list">
-              {mapItems.map((item) => (
-                <div
-                  className="venue-list-item"
-                  key={item.name}
-                >
-                  <div
-                    className="venue-icon"
-                    aria-hidden="true"
-                  >
-                    {item.number}
-                  </div>
-
-                  <p>{item.name}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="venue-contact">
-              <div className="venue-contact__item">
-                <MapPin
-                  size={18}
-                  aria-hidden="true"
-                />
-
-                <div>
-                  <span>Venue</span>
-                  <strong>
-                    {venueName}
-                  </strong>
-                  <p>{venueAddress}</p>
-                </div>
-              </div>
-
-              <a
-                href={googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="venue-button"
-              >
-                <MapPin
-                  size={17}
-                  aria-hidden="true"
-                />
-                Open in Google Maps
-              </a>
-
-              <a
-                href={phoneHref}
-                className="venue-button"
-              >
-                <Phone
-                  size={17}
-                  aria-hidden="true"
-                />
-                Call Venue
-              </a>
-
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="venue-button"
-              >
-                <MessageCircle
-                  size={17}
-                  aria-hidden="true"
-                />
-                WhatsApp
-              </a>
-
-              {openChat && (
-                <button
-                  type="button"
-                  className="venue-button"
-                  onClick={openChat}
-                  aria-controls="festival-chat"
-                  aria-label={`Ask ${assistantName} about the venue`}
-                >
-                  <Bot
-                    size={17}
-                    aria-hidden="true"
-                  />
-                  Ask {assistantName}
-                </button>
-              )}
-            </div>
+        <div className="venue-layout">
+          <VenueMap />
+          <div className="venue-legend">
+            <section>
+              <h2>Festival Stages</h2>
+              <ol>
+                {stages.map((stage, index) => (
+                  <li key={stage}><span>{index + 1}</span>{stage}</li>
+                ))}
+              </ol>
+            </section>
+            <section>
+              <h2>Facilities</h2>
+              <ul>
+                {facilities.map(({ name, Icon }) => (
+                  <li key={name}><Icon aria-hidden="true" />{name}</li>
+                ))}
+              </ul>
+            </section>
           </div>
         </div>
+
+        {(showContact || openChat) && (
+          <section className="venue-support">
+            <h2>Need help getting here?</h2>
+            {showContact && <Link className="venue-button venue-primary" to="/contact">Contact Us</Link>}
+            {openChat && (
+              <button type="button" className="venue-button" onClick={openChat} aria-controls="festival-chat">
+                <Bot aria-hidden="true" /> Chat with our assistant
+              </button>
+            )}
+          </section>
+        )}
       </div>
-    </section>
+    </div>
   );
 }
-
-export default Venue;

@@ -1,9 +1,10 @@
+import { venueListingUrl } from "../../pages/venueContact";
 import type { GoogleReviews } from "./GoogleReviewsSection";
 
 // Approved summaries only. Dates have month precision.
 export const selectedReviews: GoogleReviews = {
   rating: 4.2,
-  listingUrl: "https://www.google.com/maps/place/@9.705696,100.04699,17z/data=!4m10!3m9!1s0x3054fcfbbd2e60d5:0x940170cdef8d51b9!5m2!4m1!1i2!8m2!3d9.705696!4d100.04699!9m1!1b1",
+  listingUrl: venueListingUrl,
   reviews: [
     {
       id: "galyarat-p", author: "GALYARAT P", rating: 5, publishedAt: "2026-07",
