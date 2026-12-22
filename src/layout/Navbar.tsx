@@ -1,16 +1,10 @@
 import {
-  useEffect,
-  useState,
-} from "react";
-
-import {
   Link,
   NavLink,
 } from "react-router-dom";
 
 import { Ticket } from "lucide-react";
 import MobileNavigation from "./MobileNavigation";
-import type { Event as FestivalEvent } from "../types/event";
 
 import {
   FaFacebookF,
@@ -20,10 +14,6 @@ import {
 } from "react-icons/fa6";
 
 import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
-
-import {
-  getHomepageEvent,
-} from "../services/public.service";
 
 import "./Navbar.css";
 
@@ -47,9 +37,6 @@ type SocialLink = {
   size: number;
 };
 
-const FALLBACK_TICKETS_URL =
-  "https://www.eventpop.me/e/169991";
-
 function resolveImageUrl(
   configuredUrl: string | null | undefined,
   fallbackUrl: string,
@@ -72,10 +59,12 @@ function resolveImageUrl(
   return fallbackUrl;
 }
 
-export default function Navbar() {
-  const [upcoming, setUpcoming] = useState<FestivalEvent | null>();
-  const [ticketsUrl, setTicketsUrl] = useState(FALLBACK_TICKETS_URL);
+type NavbarProps = {
+  ticketsUrl: string;
+  eventDate: string | null | undefined;
+};
 
+export default function Navbar({ ticketsUrl, eventDate }: NavbarProps) {
   const { settings } =
     useWebsiteSettings();
 
@@ -204,50 +193,6 @@ export default function Navbar() {
     settings?.defaultLanguage
       ?.trim()
       .toUpperCase() || "EN";
-
-  useEffect(() => {
-    let disposed = false;
-    let timer: number | undefined;
-    let deadline = Infinity;
-
-    function checkExpiry() {
-      window.clearTimeout(timer);
-      if (Date.now() >= deadline) {
-        deadline = Infinity;
-        setUpcoming(null);
-        void loadSelection();
-      } else if (Number.isFinite(deadline)) {
-        timer = window.setTimeout(checkExpiry, Math.min(deadline - Date.now(), 2_147_483_647));
-      }
-    }
-
-    async function loadSelection() {
-      try {
-        const result = await getHomepageEvent();
-        if (disposed) return;
-        setTicketsUrl(result.event?.ticketPurchaseUrl?.trim() || FALLBACK_TICKETS_URL);
-        // Refresh at the backend switch or the start, without polling past events.
-        const now = Date.now();
-        const start = Date.parse(result.event?.date ?? "");
-        const change = Date.parse(result.switchAt ?? "");
-        setUpcoming(result.event?.status === "PUBLISHED" && start > now ? result.event : null);
-        deadline = Math.min(start > now ? start : Infinity, change > now ? change : Infinity);
-        checkExpiry();
-      } catch {
-        if (!disposed) setUpcoming(null);
-      }
-    }
-
-    void loadSelection();
-    document.addEventListener("visibilitychange", checkExpiry);
-    window.addEventListener("pageshow", checkExpiry);
-    return () => {
-      disposed = true;
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", checkExpiry);
-      window.removeEventListener("pageshow", checkExpiry);
-    };
-  }, []);
 
   return (
     <>
@@ -386,9 +331,8 @@ export default function Navbar() {
         links={navigationLinks.filter(link => link.isVisible).map(link => ({
           label: link.label, to: link.external ? "/tickets" : link.to,
         }))}
-        upcoming={upcoming}
-        ticketsEnabled={ticketsPageEnabled}
-        eventsEnabled={eventsPageEnabled}
+        eventDate={eventDate}
+        ticketsUrl={ticketsUrl}
       />
     </>
   );

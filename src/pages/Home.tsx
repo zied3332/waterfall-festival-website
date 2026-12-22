@@ -1,9 +1,5 @@
 
-import {
-  lazy,
-  useEffect,
-  useState,
-} from "react";
+import { lazy } from "react";
 
 import {
   ArrowDown,
@@ -13,10 +9,6 @@ import {
 import {
   useWebsiteSettings,
 } from "../context/WebsiteSettingsContext";
-
-import {
-  getHomepageEvent,
-} from "../services/public.service";
 
 import FestivalReelsSection from "../components/home/FestivalReelsSection";
 
@@ -33,17 +25,7 @@ const ReviewsSection = import.meta.env.DEV && new URLSearchParams(location.searc
 
 const FAQPreviewSection = lazy(() => import("../components/faq/FAQPreviewSection"));
 
-/*
- * ============================================================
- * FALLBACK TICKET URL
- * Same fallback used by the Navbar.
- * ============================================================
- */
-
-const FALLBACK_TICKETS_URL =
-  "https://www.eventpop.me/e/169991";
-
-function Home() {
+function Home({ ticketsUrl }: { ticketsUrl: string }) {
   const { settings } = useWebsiteSettings();
 
   /*
@@ -67,61 +49,6 @@ function Home() {
 
   const faqEnabled =
     settings?.faqPageEnabled ?? true;
-
-  /*
-   * ============================================================
-   * MAIN EVENT TICKET LINK
-   *
-   * Fetches the homepage event from the backend.
-   * Uses the same service as the Navbar.
-   *
-   * When the main event changes in the admin dashboard,
-   * the ticket URL updates on the next page load.
-   * ============================================================
-   */
-
-  const [ticketsUrl, setTicketsUrl] =
-    useState<string>(FALLBACK_TICKETS_URL);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadMainEventTicketUrl() {
-      try {
-        const response =
-          await getHomepageEvent();
-
-        if (!isMounted) {
-          return;
-        }
-
-        const mainEventTicketUrl =
-          response.event?.ticketPurchaseUrl?.trim();
-
-        setTicketsUrl(
-          mainEventTicketUrl ||
-          FALLBACK_TICKETS_URL
-        );
-      } catch (error) {
-        console.error(
-          "Could not load main event ticket URL.",
-          error
-        );
-
-        if (isMounted) {
-          setTicketsUrl(
-            FALLBACK_TICKETS_URL
-          );
-        }
-      }
-    }
-
-    void loadMainEventTicketUrl();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   /*
    * ============================================================

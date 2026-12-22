@@ -1,3 +1,4 @@
+import { useMainEventTickets } from "./hooks/useMainEventTickets";
 import {
   type MouseEvent,
   lazy,
@@ -127,6 +128,12 @@ function AppContent() {
       "/admin",
     );
 
+  const selection = useMainEventTickets(!isAdminPage);
+  const ticketsEnabled = settings?.ticketsPageEnabled !== false;
+  const discovery = ticketsEnabled ? "/tickets" : settings?.eventsPageEnabled !== false ? "/events" : "/";
+  const ticketsUrl = (ticketsEnabled && selection?.purchase) || discovery;
+  const eventDate = selection === undefined ? undefined : selection?.date ?? null;
+
   /* =========================================================
      RESTORE ADMIN SESSION
   ========================================================= */
@@ -226,7 +233,7 @@ function AppContent() {
   return (
     <>
       {!isAdminPage && (
-        <Navbar />
+        <Navbar ticketsUrl={ticketsUrl} eventDate={eventDate} />
       )}
 
       <main>
@@ -240,7 +247,7 @@ function AppContent() {
           <Route
             path="/"
             element={
-              <Home />
+              <Home ticketsUrl={ticketsUrl} />
             }
           />
 

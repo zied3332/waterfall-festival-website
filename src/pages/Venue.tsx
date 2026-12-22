@@ -1,12 +1,12 @@
 import type { MouseEventHandler } from "react";
 import { Link } from "react-router-dom";
 import {
-  Bot, Car, Cross, Crown, DoorOpen, MapPin, MessageCircle, Phone, Toilet, Utensils,
+  Bot, Car, Cross, Crown, DoorOpen, MapPin, Toilet, Utensils,
 } from "lucide-react";
 import { useWebsiteSettings } from "../context/WebsiteSettingsContext";
 import VenueMap from "./VenueMap";
 import {
-  phoneHref, phoneNumber, venueAddress, venueListingUrl, venueName, whatsappHref,
+  phoneHref, phoneNumber, venueAddress, venueListingUrl, venueName,
 } from "./venueContact";
 import "./style/compact-hero.css";
 import "./style/venue.css";
@@ -42,15 +42,9 @@ export default function Venue({ openChat }: { openChat?: MouseEventHandler<HTMLB
             <p>{venueAddress}</p>
             <a href={phoneHref}>{phoneNumber}</a>
           </div>
-          <div className="venue-actions">
-            <a className="venue-button venue-primary" href={venueListingUrl} target="_blank" rel="noopener noreferrer">
-              <MapPin aria-hidden="true" /> OPEN IN GOOGLE MAPS
-            </a>
-            <a className="venue-button" href={phoneHref}><Phone aria-hidden="true" /> Call Venue</a>
-            <a className="venue-button" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-              <MessageCircle aria-hidden="true" /> WhatsApp
-            </a>
-          </div>
+          <a className="venue-button venue-primary" href={venueListingUrl} target="_blank" rel="noopener noreferrer">
+            <MapPin aria-hidden="true" /> OPEN IN GOOGLE MAPS
+          </a>
         </section>
 
         <div className="venue-layout">

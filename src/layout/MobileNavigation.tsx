@@ -1,57 +1,31 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Event as FestivalEvent } from "../types/event";
 import { formatEventDate, formatEventWeekday } from "../components/events/eventDates";
 
 type Props = {
   links: { label: string; to: string }[];
-  upcoming?: FestivalEvent | null;
-  ticketsEnabled: boolean;
-  eventsEnabled: boolean;
+  eventDate: string | null | undefined;
+  ticketsUrl: string;
 };
 
-function purchaseLink(value?: string | null) {
-  if (!value) return;
-  try {
-    const url = new URL(value);
-    if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) {
-      return url.href;
-    }
-  } catch {
-    // A malformed provider URL must not send visitors to another event.
-  }
-}
-
-function TicketBar({ upcoming, ticketsEnabled, eventsEnabled }: Omit<Props, "links">) {
-  const soldOut = upcoming?.remainingTickets != null && upcoming.remainingTickets <= 0;
-  const purchase = ticketsEnabled && upcoming && !soldOut
-    ? purchaseLink(upcoming.ticketPurchaseUrl) : undefined;
-  const fallback = eventsEnabled ? "/events" : ticketsEnabled ? "/tickets" : "/";
-  const loading = upcoming === undefined;
-
+function TicketBar({ eventDate, ticketsUrl }: Omit<Props, "links">) {
   return (
     <aside className="ticket-bar" aria-label="Next festival event">
       <div className="ticket-bar__date" aria-live="polite" aria-atomic="true">
         <span>Next event</span>
-        {upcoming ? (
-          <time dateTime={upcoming.date}>
-            <strong>{formatEventWeekday(upcoming.date)}</strong>
-            {formatEventDate(upcoming.date, true)}
+        {eventDate ? (
+          <time dateTime={eventDate}>
+            <strong>{formatEventWeekday(eventDate)}</strong>
+            {formatEventDate(eventDate, true)}
           </time>
         ) : (
-          <strong>{loading ? "Checking date..." : "Date to be announced"}</strong>
+          <strong>{eventDate === undefined ? "Checking date..." : "Date to be announced"}</strong>
         )}
       </div>
-      {purchase ? (
-        <a className="ticket-bar__action" href={purchase}>
-          Tickets
-        </a>
-      ) : (
-        <Link className="ticket-bar__action" to={fallback}>
-          {eventsEnabled ? "Events" : ticketsEnabled ? "Tickets" : "Home"}
-        </Link>
-      )}
+      <a className="ticket-bar__action" href={ticketsUrl}>
+        TICKETS
+      </a>
     </aside>
   );
 }

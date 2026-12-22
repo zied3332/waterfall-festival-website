@@ -35,9 +35,7 @@
 }
 
 .venue-arrival p { margin: 8px 0; font-size: .92rem; color: #d1cede; line-height: 1.55; }
-.venue-arrival a[href^="tel"]:not(.venue-button) { color: #c4b5fd; font-weight: 700; }
-.venue-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.venue-actions .venue-primary { grid-column: 1 / -1; }
+.venue-arrival a[href^="tel"] { color: #c4b5fd; font-weight: 700; }
 
 .venue-page .venue-button, .venue-toolbar button {
   display: inline-flex;
@@ -105,7 +103,7 @@
 
 @media (min-width: 640px) {
   .venue-content { width: min(100% - 48px, 1120px); }
-  .venue-arrival { grid-template-columns: 1fr minmax(280px, 36%); padding: 24px; }
+  .venue-arrival { grid-template-columns: 1fr auto; padding: 24px; }
   .venue-support { display: flex; flex-wrap: wrap; }
   .venue-support h2 { margin-right: auto; }
   .venue-legend ol { grid-template-columns: repeat(4, 1fr); }
